@@ -363,3 +363,17 @@ h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0}
 .lb figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:12px}.lb figcaption span{color:var(--dim);margin-left:8px}
 .lb button{position:fixed;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(14,20,36,.9);color:#fff;font:300 28px/1 Inter;cursor:pointer;display:grid;place-items:center}
 .lb-x{top:16px;right:16px}.lb-p{left:16px;top:50%}.lb-n{right:16px;top:50%}
+
+/* home: 3D ring of project cards */
+.map-slide{padding-left:0;padding-right:0}
+.map-slide .map-head{position:relative;z-index:2;padding:0 var(--pad);pointer-events:none}
+.ring-stage{position:absolute;inset:0;z-index:1}
+.ring-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.ring-fallback{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ring-stage.flat{position:relative;inset:auto;flex:1;overflow:auto;padding:20px var(--pad)}
+.ring-stage.flat canvas{display:none}
+.ring-stage.flat .ring-fallback{position:static;width:auto;height:auto;clip:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.ring-fallback a{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:18px;border:1.5px solid var(--c);background:#0b1222;text-decoration:none;color:var(--ink)}
+.ring-fallback .ic{width:40px;height:40px;color:var(--c)}.ring-fallback b{font:800 26px Sora;color:var(--c)}.ring-fallback small{color:var(--mute);font-size:12px}.ring-fallback em{font-style:normal;font-weight:600}
+.ring-hint{position:absolute;left:0;right:0;bottom:64px;z-index:2;justify-content:center;pointer-events:none;text-shadow:0 0 10px #05070d}
+@media(max-width:760px){.ring-hint{display:flex;bottom:52px;font-size:13px}}
