@@ -29,7 +29,7 @@
         <div class="msg" style="background:#1f2c34;margin:8px 30px 0 0;border-radius:12px 12px 12px 2px">${lang === 'fr' ? 'Coût du gaspillage, branche pilote : −73 % (backtest)' : 'Waste cost, pilot branch: −73% (backtest)'}</div>
       </div></div><span class="badge-demo">${lang === 'fr' ? 'Indice 100 = coût réel ; commande : démo' : 'Index 100 = real cost; order: demo'}</span>`,
     devsensei: p => `<div class="tower-wrap">
-      <div class="tower-img"><img src="assets/img/city.jpg" alt="${lang === 'fr' ? 'Dev Sensei City : le siège en vue éclatée, un étage par agent' : 'Dev Sensei City: headquarters in exploded view, one floor per agent'}" loading="lazy" width="1280" height="800"></div>
+      <div class="tower-img city-embed" id="cityEmbed"><img src="assets/img/city.jpg" alt="${lang === 'fr' ? 'Dev Sensei City : le siège en vue éclatée, un étage par agent' : 'Dev Sensei City: headquarters in exploded view, one floor per agent'}" loading="lazy" width="1280" height="800"><button class="enter-city">${svgI('tower')}<span>${lang === 'fr' ? 'Entrer dans la ville en 3D' : 'Enter the 3D city'}</span></button><a class="full-city" href="city/">${lang === 'fr' ? 'Plein écran ↗' : 'Full screen ↗'}</a></div>
       <div class="stack3d" aria-hidden="true">${S.how.map((h, i) => `<div class="fl" style="--i:${i};--fc:${h.c}">${h.n}</div>`).join('')}<div class="fl" style="--i:6;--fc:#38bdf8">Malik · CEO</div></div>
     </div>`,
     teams: p => `<div class="ba" id="ba">
@@ -151,7 +151,8 @@
         </div>
         <div class="p-visual rv" data-v="${p.visual}" style="--d:.1">${V[p.visual](p)}</div>
       </div>
-      ${p.inside ? `<div class="inside">${p.inside.map((x, i) => `<div class="rv" style="--d:${.3 + i * .06}"><b>${esc(x.n)}</b><span>${esc(x[lang])}</span>${x.tour ? `<br><a href="tour/">${lang === 'fr' ? 'Visiter la ville →' : 'Tour the city →'}</a>` : ''}</div>`).join('')}</div>` : ''}
+      ${S.shots[p.id] ? `<div class="gallery rv" style="--d:.28"><div class="g-head"><h3>${T('shots')}</h3><small>${T('shotsHint')}</small></div><div class="g-row">${S.shots[p.id].map((g, i) => `<button class="shot" data-g="${p.id}" data-i="${i}"><span class="chrome"><i></i><i></i><i></i></span><picture><source srcset="assets/shots/${g.f}.webp" type="image/webp"><img src="assets/shots/${g.f}.jpg" alt="${esc(L(g))}" width="${g.w}" height="${g.h}" loading="lazy"></picture><span class="cap">${esc(L(g))}</span></button>`).join('')}</div></div>` : ''}
+      ${p.inside ? `<div class="inside">${p.inside.map((x, i) => `<div class="rv" style="--d:${.3 + i * .06}"><b>${esc(x.n)}</b><span>${esc(x[lang])}</span>${x.tour ? `<br><a href="city/">${lang === 'fr' ? 'Visiter la ville →' : 'Tour the city →'}</a>` : ''}</div>`).join('')}</div>` : ''}
       <div class="p-sheet rv" style="--d:.35"><button aria-expanded="false"><span>${T('more')}</span><i>+</i></button>
         <div class="p-body"><div><div class="grid2">
           <div class="blk"><h4>${T('problem')}</h4><p>${esc(L(p.problem))}</p></div>
@@ -181,6 +182,17 @@
     </section>`;
   }
 
+  /* ---------- lightbox for screenshots ---------- */
+  function lightbox(id, i) {
+    const list = S.shots[id]; let k = i;
+    const box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    const show = () => { const g = list[k]; box.innerHTML = `<button class="lb-x" aria-label="Fermer">×</button>${list.length > 1 ? '<button class="lb-p" aria-label="Précédent">‹</button><button class="lb-n" aria-label="Suivant">›</button>' : ''}<figure><picture><source srcset="assets/shots/${g.f}.webp" type="image/webp"><img src="assets/shots/${g.f}.jpg" alt="${esc(L(g))}"></picture><figcaption>${esc(L(g))} <span>${k + 1} / ${list.length}</span></figcaption></figure>`; };
+    const close = () => { box.remove(); removeEventListener('keydown', key, true); };
+    const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { k = (k + 1) % list.length; show(); } if (e.key === 'ArrowLeft') { k = (k - 1 + list.length) % list.length; show(); } e.stopPropagation(); };
+    box.onclick = e => { if (e.target.closest('.lb-x') || e.target === box) close(); else if (e.target.closest('.lb-n')) { k = (k + 1) % list.length; show(); } else if (e.target.closest('.lb-p')) { k = (k - 1 + list.length) % list.length; show(); } };
+    addEventListener('keydown', key, true); show(); document.body.appendChild(box); box.querySelector('.lb-x').focus();
+  }
+
   const deck = $('#deck');
   let slides = [], cur = 0;
   const seen = new Set();
@@ -207,6 +219,8 @@
 
   function bind() {
     $$('.p-sheet>button').forEach(b => b.onclick = () => { const s = b.parentElement, o = !s.classList.contains('open'); s.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.querySelector('span').textContent = o ? T('less') : T('more'); if (o) setTimeout(() => s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 250); });
+    $$('.shot').forEach(b => b.onclick = () => lightbox(b.dataset.g, +b.dataset.i));
+    const ce = $('#cityEmbed'); if (ce) ce.querySelector('.enter-city').onclick = () => { ce.classList.add('live'); ce.insertAdjacentHTML('afterbegin', '<iframe src="city/" title="Dev Sensei City" allow="fullscreen"></iframe>'); };
     const ba = $('#ba'); if (ba) ba.querySelector('input').oninput = e => ba.style.setProperty('--x', e.target.value + '%');
   }
 
