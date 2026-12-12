@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burhanuddin HOZEFA · Profil</title>
+<meta name="description" content="Profil de Burhanuddin HOZEFA, jeune diplômé : agents IA et automatisation.">
+<meta property="og:image" content="https://hburhan786.github.io/assets/img/og.jpg">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="profile-page">
+<header class="nav solid">
+  <a class="logo" href="./" aria-label="Accueil"><span>BH</span></a>
+  <nav class="links">
+    <a href="./#find-travail" data-i="navProjects">Projets</a>
+    <a href="tour/" data-i="navCity">La ville</a>
+    <a href="./#contact" data-i="navContact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="avatar" href="profil.html" aria-current="page" aria-label="Mon profil"><img src="assets/img/me-sq-96.jpg" srcset="assets/img/me-sq-96.jpg 1x, assets/img/me-sq.jpg 3x" alt="" width="48" height="48"></a>
+</header>
+<main class="prof">
+  <div class="prof-photos">
+    <div class="main"><picture><source srcset="assets/img/me-sq.webp" type="image/webp"><img src="assets/img/me-sq.jpg" alt="Burhanuddin HOZEFA" width="480" height="480"></picture></div>
+    <div class="alt"><picture><source srcset="assets/img/me-event-sq.webp" type="image/webp"><img src="assets/img/me-event-sq.jpg" alt="" width="72" height="72" loading="lazy"></picture></div>
+  </div>
+  <div>
+    <p class="kicker" data-i="heroKicker"></p>
+    <h1>Burhanuddin <b>HOZEFA</b></h1>
+    <p class="title" data-i="heroTitle"></p>
+    <p class="sub" data-i="heroSub"></p>
+    <p class="targets" data-i="targets"></p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:burhanuddn786@gmail.com" data-i="email"></a>
+      <a class="btn" href="https://www.linkedin.com/in/burhanuddin-hozefa/" rel="noopener" data-i="linkedin"></a>
+      <a class="btn ghost" href="./" data-i="back"></a>
+    </div>
+    <h3 data-i="howProfile"></h3>
+    <ol class="chain" id="chain"></ol>
+    <p class="trustline" style="text-align:left;margin-left:0" data-i="trust"></p>
+  </div>
+</main>
+<footer class="foot">
+  <p>© 2026 Burhanuddin HOZEFA · <span data-i="madeWith"></span></p>
+  <p><a href="mentions-legales.html" data-i="legal">Mentions légales</a></p>
+</footer>
+<script src="assets/js/content.js"></script>
+<script>
+(function () {
+  const S = window.SITE;
+  let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'fr';
+  if (!S.ui[lang]) lang = 'fr';
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function render() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i]').forEach(el => { const v = S.ui[lang][el.dataset.i]; if (v != null) el.innerHTML = v; });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.getElementById('chain').innerHTML = S.how.map(h => `<li style="--c:${h.c}"><div class="dot">${h.n[0]}</div><b>${h.n}</b><span>${esc(h[lang])}</span></li>`).join('');
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('lang', lang); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

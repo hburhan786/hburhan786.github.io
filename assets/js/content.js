@@ -5,6 +5,14 @@
 window.SITE = {
   ui: {
     fr: {
+      navCity: "La ville", profile: "Mon profil", back: "Retour aux projets",
+      mapKicker: "Burhanuddin HOZEFA · Agents IA",
+      mapTitle: "8 projets. <b>Un seul système.</b>",
+      mapHint: "Touchez un projet ou glissez",
+      lgBuild: "construit par Dev Sensei", lgFeed: "envoie des idées", lgBranch: "même filiale (PME)",
+      prev: "Projet précédent", next: "Projet suivant", home: "Vue d'ensemble",
+      howProfile: "Ma méthode : une équipe d'agents IA",
+      photos: "Photos",
       navProjects: "Projets", navTour: "Visite guidée", navContact: "Contact",
       heroKicker: "Jeune diplômé · Agents IA · Automatisation",
       heroTitle: "Je construis des agents IA<br>qui font vraiment le travail.",
@@ -28,6 +36,14 @@ window.SITE = {
       tourSoon: "La visite guidée arrive très bientôt."
     },
     en: {
+      navCity: "The city", profile: "My profile", back: "Back to projects",
+      mapKicker: "Burhanuddin HOZEFA · AI agents",
+      mapTitle: "8 projects. <b>One system.</b>",
+      mapHint: "Tap a project or swipe",
+      lgBuild: "built by Dev Sensei", lgFeed: "sends ideas", lgBranch: "same branch (SMBs)",
+      prev: "Previous project", next: "Next project", home: "Overview",
+      howProfile: "My method: a team of AI agents",
+      photos: "Photos",
       navProjects: "Projects", navTour: "Guided tour", navContact: "Contact",
       heroKicker: "Recent graduate · AI agents · Automation",
       heroTitle: "I build AI agents<br>that actually do the work.",
@@ -67,6 +83,18 @@ window.SITE = {
     { n: "Serenity", c: "#34d399", fr: "Les tests de bout en bout", en: "End-to-end tests" },
     { n: "Plato", c: "#e5e7eb", fr: "La mémoire de tout ce qui a été fait", en: "Memory of everything done" }
   ],
+
+  // home map: one big real number per project (same figures as the specs below)
+  map: {
+    "find-travail": { icon: "brief", v: "11", fr: "agents", en: "agents" },
+    "anti-gaspi": { icon: "leaf", v: "−73 %", en_v: "−73%", fr: "gaspillage · backtest", en: "waste · backtest" },
+    "dev-sensei": { icon: "tower", v: "7", fr: "agents au siège", en: "HQ agents" },
+    "reel-brain": { icon: "play", v: "20", fr: "images / reel", en: "frames / reel" },
+    "teams-digest": { icon: "chat", v: "−60 %", en_v: "−60%", fr: "temps de lecture", en: "reading time" },
+    "mission-control": { icon: "chart", v: "7", fr: "agents planifiés", en: "scheduled agents" },
+    "lead-finder": { icon: "search", v: "730", fr: "prospects", en: "leads" },
+    "academy": { icon: "cap", v: "36", fr: "missions", en: "missions" }
+  },
 
   projects: [
     {
