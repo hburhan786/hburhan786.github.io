@@ -29,7 +29,7 @@
         <div class="msg" style="background:#1f2c34;margin:8px 30px 0 0;border-radius:12px 12px 12px 2px">${lang === 'fr' ? 'Coût du gaspillage, branche pilote : −73 % (backtest)' : 'Waste cost, pilot branch: −73% (backtest)'}</div>
       </div></div><span class="badge-demo">${lang === 'fr' ? 'Indice 100 = coût réel ; commande : démo' : 'Index 100 = real cost; order: demo'}</span>`,
     devsensei: p => `<div class="tower-wrap">
-      <div class="tower-img"><img src="assets/img/city.jpg" alt="${lang === 'fr' ? 'Dev Sensei City : le siège en vue éclatée, un étage par agent' : 'Dev Sensei City: headquarters in exploded view, one floor per agent'}" loading="lazy" width="1280" height="800"></div>
+      <div class="tower-img city-embed" id="cityEmbed"><img src="assets/img/city.jpg" alt="${lang === 'fr' ? 'Dev Sensei City : le siège en vue éclatée, un étage par agent' : 'Dev Sensei City: headquarters in exploded view, one floor per agent'}" loading="lazy" width="1280" height="800"><button class="enter-city">${svgI('tower')}<span>${lang === 'fr' ? 'Entrer dans la ville en 3D' : 'Enter the 3D city'}</span></button><a class="full-city" href="city/">${lang === 'fr' ? 'Plein écran ↗' : 'Full screen ↗'}</a></div>
       <div class="stack3d" aria-hidden="true">${S.how.map((h, i) => `<div class="fl" style="--i:${i};--fc:${h.c}">${h.n}</div>`).join('')}<div class="fl" style="--i:6;--fc:#38bdf8">Malik · CEO</div></div>
     </div>`,
     teams: p => `<div class="ba" id="ba">
@@ -61,88 +61,229 @@
       <div class="dojo" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i class="${i < 13 ? 'b' : ''}" style="${i < 13 ? '' : ''}"></i>`).join('')}</div></div><span class="badge-demo">${lang === 'fr' ? '36 missions : réel ; progression : démo' : '36 missions: real; progress: demo'}</span>`
   };
 
-  /* ---------- render ---------- */
+  /* ---------- icons (simple line icons, drawn here, no external font) ---------- */
+  const ICON = {
+    brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    leaf: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l7-7"/>',
+    tower: '<path d="M6 21V5l6-3 6 3v16"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2M3 21h18"/>',
+    play: '<rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    chart: '<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.5"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>'
+  };
+  const svgI = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ''}</svg>`;
+
+  /* ---------- the map: Dev Sensei in the centre, the others around it ---------- */
+  const RING = ['find-travail', 'anti-gaspi', 'lead-finder', 'teams-digest', 'mission-control', 'academy', 'reel-brain'];
+  const FEED = ['reel-brain', 'academy'];                 // send ideas / skills into Dev Sensei
+  const ARCS = [['reel-brain', 'find-travail', 'feed'], ['lead-finder', 'anti-gaspi', 'branch']];
+  const P = id => S.projects.find(p => p.id === id);
+  const idx = id => S.projects.findIndex(p => p.id === id) + 1;   // slide index
+
+  function mapNodes() {
+    const st = $('#map');
+    st.querySelectorAll('.node').forEach(n => n.remove());
+    const ids = ['dev-sensei', ...RING];
+    ids.forEach(id => {
+      const p = P(id), m = S.map[id];
+      const a = document.createElement('a');
+      a.className = 'node' + (id === 'dev-sensei' ? ' hub' : '');
+      a.href = '#' + id; a.dataset.id = id; a.style.setProperty('--c', p.color);
+      a.innerHTML = `<span class="ic">${svgI(m.icon)}<i class="pulse"></i></span>
+        <b class="nv">${esc(lang === 'en' && m.en_v ? m.en_v : m.v)}</b><small class="nu">${esc(m[lang])}</small><em class="nn">${esc(p.name.replace(' Poulet', ''))}</em>`;
+      st.appendChild(a);
+    });
+    layout();
+  }
+
+  function layout() {
+    const st = $('#map'); if (!st) return;
+    const w = st.clientWidth, h = st.clientHeight, cx = w / 2, cy = h / 2;
+    const tall = h > w * 1.05;
+    const rx = tall ? w * 0.36 : Math.min(w * 0.38, h * 0.78), ry = tall ? h * 0.38 : h * 0.37;
+    const pos = { 'dev-sensei': [cx, cy] };
+    RING.forEach((id, i) => { const t = (-90 + i * 360 / RING.length) * Math.PI / 180; pos[id] = [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
+    st.querySelectorAll('.node').forEach(n => { const [x, y] = pos[n.dataset.id]; n.style.left = x + 'px'; n.style.top = y + 'px'; });
+    const svg = $('#mapSvg'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const col = id => P(id).color;
+    let d = `<defs>${RING.map(id => `<linearGradient id="g-${id}" gradientUnits="userSpaceOnUse" x1="${cx}" y1="${cy}" x2="${pos[id][0]}" y2="${pos[id][1]}"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="${col(id)}"/></linearGradient>`).join('')}</defs>`;
+    const rad = id => { const n = st.querySelector(`.node[data-id="${id}"] .ic`); return n ? n.offsetWidth / 2 + 4 : 30; };
+    const trim = (ax, ay, bx, by, ra, rb) => { const L = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / L, uy = (by - ay) / L; return [ax + ux * ra, ay + uy * ra, bx - ux * rb, by - uy * rb].map(v => v.toFixed(1)); };
+    const R0 = rad('dev-sensei');
+    RING.forEach((id, i) => {
+      const inward = FEED.includes(id);
+      const [ax, ay, bx, by] = trim(cx, cy, pos[id][0], pos[id][1], R0, rad(id));
+      const path = inward ? `M${bx},${by} L${ax},${ay}` : `M${ax},${ay} L${bx},${by}`;
+      d += `<path class="ln" d="${path}" stroke="url(#g-${id})"/>`;
+      d += `<path class="flow" d="${path}" stroke="${inward ? col(id) : '#c4b5fd'}" style="--dl:${(i * .37).toFixed(2)}s"/>`;
+      d += `<circle class="dot" r="${inward ? 4 : 3.2}" fill="${inward ? col(id) : '#ddd6fe'}"><animateMotion dur="${inward ? 2.6 : 3.4}s" begin="-${(i * .45).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`;
+    });
+    ARCS.forEach(([a, b, kind], k) => {
+      let [x1, y1] = pos[a], [x2, y2] = pos[b];
+      { const t = trim(x1, y1, x2, y2, rad(a), rad(b)); [x1, y1, x2, y2] = t.map(Number); }
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = mx - cx, dy = my - cy, L = Math.hypot(dx, dy) || 1;
+      const qx = mx + dx / L * 60, qy = my + dy / L * 60;
+      const path = `M${x1},${y1} Q${qx},${qy} ${x2},${y2}`;
+      const c = kind === 'feed' ? col(a) : '#fbbf24';
+      d += `<path class="arc ${kind}" d="${path}" stroke="${c}"/>`;
+      d += `<circle class="dot" r="3.6" fill="${c}"><animateMotion dur="2.4s" begin="-${k * .8}s" repeatCount="indefinite" path="${path}"/></circle>`;
+      if (kind === 'branch') d += `<circle class="dot" r="3.6" fill="${col(b)}"><animateMotion dur="2.4s" begin="-${k * .8 + 1.2}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="${path}"/></circle>`;
+    });
+    svg.innerHTML = d;
+  }
+
+  function legend() {
+    $('#legend').innerHTML = [['build', T('lgBuild')], ['feed', T('lgFeed')], ['branch', T('lgBranch')]]
+      .map(([k, t]) => `<li class="lg-${k}"><i></i>${esc(t)}</li>`).join('');
+  }
+
+  /* ---------- slides ---------- */
+  function projectSlide(p, n) {
+    const g = p.gains, gl = [['money', g.money], ['time', g.time], ['life', g.life]].filter(x => x[1]);
+    return `<section class="slide product" id="${p.id}" data-slide="${n}" style="--c:${p.color}" aria-label="${esc(p.name)}">
+      <div class="p-wrap">
+        <div class="p-info">
+          <p class="eyebrow rv">${svgI(S.map[p.id].icon)}${esc(L(p.eyebrow))}</p>
+          <h2 class="p-name rv">${esc(p.name)}</h2>
+          <p class="p-tag rv">${esc(L(p.tagline))}</p>
+          <div class="specs">${p.specs.map((s, i) => `<div class="spec rv" style="--d:${.15 + i * .08}"><b>${esc(lang === 'en' && s.en_v ? s.en_v : s.v)}</b><span>${esc(s[lang])}</span></div>`).join('')}</div>
+        </div>
+        <div class="p-visual rv" data-v="${p.visual}" style="--d:.1">${V[p.visual](p)}</div>
+      </div>
+      ${S.shots[p.id] ? `<div class="gallery rv" style="--d:.28"><div class="g-head"><h3>${T('shots')}</h3><small>${T('shotsHint')}</small></div><div class="g-row">${S.shots[p.id].map((g, i) => `<button class="shot" data-g="${p.id}" data-i="${i}"><span class="chrome"><i></i><i></i><i></i></span><picture><source srcset="assets/shots/${g.f}.webp" type="image/webp"><img src="assets/shots/${g.f}.jpg" alt="${esc(L(g))}" width="${g.w}" height="${g.h}" loading="lazy"></picture><span class="cap">${esc(L(g))}</span></button>`).join('')}</div></div>` : ''}
+      ${p.inside ? `<div class="inside">${p.inside.map((x, i) => `<div class="rv" style="--d:${.3 + i * .06}"><b>${esc(x.n)}</b><span>${esc(x[lang])}</span>${x.tour ? `<br><a href="city/">${lang === 'fr' ? 'Visiter la ville →' : 'Tour the city →'}</a>` : ''}</div>`).join('')}</div>` : ''}
+      <div class="p-sheet rv" style="--d:.35"><button aria-expanded="false"><span>${T('more')}</span><i>+</i></button>
+        <div class="p-body"><div><div class="grid2">
+          <div class="blk"><h4>${T('problem')}</h4><p>${esc(L(p.problem))}</p></div>
+          <div class="blk"><h4>${T('does')}</h4><ul>${L(p.does).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
+          <div class="blk"><h4>${T('gains')}</h4><div class="gains">${gl.map(([k, v]) => `<div class="gain"><em>${T(k)}</em><span>${esc(L(v))}</span></div>`).join('')}</div></div>
+          <div class="blk"><h4>${T('status')}</h4><p>${esc(L(p.status))}</p><h4 style="margin-top:18px">${T('stack')}</h4><div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>
+          <div class="blk"><h4>${T('repro')}</h4><ol>${L(p.repro).map(d => `<li>${esc(d)}</li>`).join('')}</ol>${p.repo ? `<p style="margin-top:10px"><a href="${p.repo}" rel="noopener" style="color:var(--c)">github.com/hburhan786/EntAI →</a></p>` : ''}</div>
+          <div class="blk"><h4>${T('why')}</h4><p class="why">${esc(L(p.why))}</p><a class="permalink" href="#${p.id}">${T('link')} : hburhan786.github.io/#${p.id}</a></div>
+        </div></div></div></div>
+    </section>`;
+  }
+  function contactSlide(n) {
+    return `<section class="slide contact" id="contact" data-slide="${n}" aria-label="Contact">
+      <div class="c-wrap">
+        <a class="c-photo rv" href="profil.html"><img src="assets/img/me-sq.jpg" alt="Burhanuddin HOZEFA" width="160" height="160" loading="lazy"></a>
+        <h2 class="big rv" style="--d:.08">${T('contactTitle')}</h2>
+        <p class="section-sub rv" style="--d:.14">${T('contactSub')}</p>
+        <div class="cta center rv" style="--d:.2">
+          <a class="btn primary" href="mailto:burhanuddn786@gmail.com">${T('email')}</a>
+          <a class="btn" href="https://www.linkedin.com/in/burhanuddin-hozefa/" rel="noopener">${T('linkedin')}</a>
+          <a class="btn ghost" href="profil.html">${T('profile')} →</a>
+        </div>
+        <p class="mail rv" style="--d:.24">burhanuddn786@gmail.com</p>
+        <p class="trustline rv" style="--d:.3">${T('trust')}</p>
+        <p class="foot-in">© 2026 Burhanuddin HOZEFA · ${T('madeWith')} · <a href="mentions-legales.html">${T('legal')}</a></p>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- lightbox for screenshots ---------- */
+  function lightbox(id, i) {
+    const list = S.shots[id]; let k = i;
+    const box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    const show = () => { const g = list[k]; box.innerHTML = `<button class="lb-x" aria-label="Fermer">×</button>${list.length > 1 ? '<button class="lb-p" aria-label="Précédent">‹</button><button class="lb-n" aria-label="Suivant">›</button>' : ''}<figure><picture><source srcset="assets/shots/${g.f}.webp" type="image/webp"><img src="assets/shots/${g.f}.jpg" alt="${esc(L(g))}"></picture><figcaption>${esc(L(g))} <span>${k + 1} / ${list.length}</span></figcaption></figure>`; };
+    const close = () => { box.remove(); removeEventListener('keydown', key, true); };
+    const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { k = (k + 1) % list.length; show(); } if (e.key === 'ArrowLeft') { k = (k - 1 + list.length) % list.length; show(); } e.stopPropagation(); };
+    box.onclick = e => { if (e.target.closest('.lb-x') || e.target === box) close(); else if (e.target.closest('.lb-n')) { k = (k + 1) % list.length; show(); } else if (e.target.closest('.lb-p')) { k = (k - 1 + list.length) % list.length; show(); } };
+    addEventListener('keydown', key, true); show(); document.body.appendChild(box); box.querySelector('.lb-x').focus();
+  }
+
+  const deck = $('#deck');
+  let slides = [], cur = 0;
+  const seen = new Set();
+
   function render() {
     document.documentElement.lang = lang;
     $$('[data-i]').forEach(el => { const v = T(el.dataset.i); if (v != null) el.innerHTML = v; });
+    $$('[data-i-label]').forEach(el => el.setAttribute('aria-label', T(el.dataset.iLabel)));
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     document.title = lang === 'fr' ? 'Burhanuddin HOZEFA · Agents IA et automatisation' : 'Burhanuddin HOZEFA · AI agents and automation';
-    $('#chooser').innerHTML = S.projects.map(p => `<a href="#${p.id}" style="--c:${p.color}"><i>${esc(p.name[0])}</i>${esc(p.name)}</a>`).join('');
-    $('#stats').innerHTML = S.stats.map(s => `<div class="stat rv"><b data-to="${s.v}" data-suf="${s.suf || ''}">${num(s.v, lang)}${s.suf || ''}</b><span>${esc(s[lang])}</span></div>`).join('');
-    $('#chain').innerHTML = S.how.map(h => `<li class="rv" style="--c:${h.c}"><div class="dot">${h.n[0]}</div><b>${h.n}</b><span>${esc(h[lang])}</span></li>`).join('');
-    $('#projets').innerHTML = S.projects.map(p => {
-      const g = p.gains, gl = [['money', g.money], ['time', g.time], ['life', g.life]].filter(x => x[1]);
-      return `<section class="product" id="${p.id}" style="--c:${p.color}">
-        <header class="p-head"><p class="eyebrow rv">${esc(L(p.eyebrow))}</p><h2 class="p-name rv">${esc(p.name)}</h2><p class="p-tag rv">${esc(L(p.tagline))}</p></header>
-        <div class="p-visual rv" data-v="${p.visual}">${V[p.visual](p)}</div>
-        <div class="specs">${p.specs.map(s => `<div class="spec rv"><b>${esc(lang === 'en' && s.en_v ? s.en_v : s.v)}</b><span>${esc(s[lang])}</span></div>`).join('')}</div>
-        ${p.inside ? `<div class="inside">${p.inside.map(x => `<div class="rv"><b>${esc(x.n)}</b><span>${esc(x[lang])}</span>${x.tour ? `<br><a href="tour/">${lang === 'fr' ? 'Visiter la ville →' : 'Tour the city →'}</a>` : ''}</div>`).join('')}</div>` : ''}
-        <div class="p-sheet rv"><button aria-expanded="false"><span>${T('more')}</span><i>+</i></button>
-          <div class="p-body"><div><div class="grid2">
-            <div class="blk"><h4>${T('problem')}</h4><p>${esc(L(p.problem))}</p></div>
-            <div class="blk"><h4>${T('does')}</h4><ul>${L(p.does).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
-            <div class="blk"><h4>${T('gains')}</h4><div class="gains">${gl.map(([k, v]) => `<div class="gain"><em>${T(k)}</em><span>${esc(L(v))}</span></div>`).join('')}</div></div>
-            <div class="blk"><h4>${T('status')}</h4><p>${esc(L(p.status))}</p><h4 style="margin-top:18px">${T('stack')}</h4><div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>
-            <div class="blk"><h4>${T('repro')}</h4><ol>${L(p.repro).map(d => `<li>${esc(d)}</li>`).join('')}</ol>${p.repo ? `<p style="margin-top:10px"><a href="${p.repo}" rel="noopener" style="color:var(--c)">github.com/hburhan786/EntAI →</a></p>` : ''}</div>
-            <div class="blk"><h4>${T('why')}</h4><p class="why">${esc(L(p.why))}</p><a class="permalink" href="#${p.id}">${T('link')} : hburhan786.github.io/#${p.id}</a></div>
-          </div></div></div></div>
-      </section>`;
+    $$('.slide:not(.map-slide)').forEach(s => s.remove());
+    deck.insertAdjacentHTML('beforeend', S.projects.map((p, i) => projectSlide(p, i + 1)).join('') + contactSlide(S.projects.length + 1));
+    slides = $$('.slide');
+    $('#prev').setAttribute('aria-label', T('prev')); $('#next').setAttribute('aria-label', T('next'));
+    $('#pager').innerHTML = slides.map((s, i) => {
+      const p = S.projects[i - 1];
+      const label = i === 0 ? T('home') : p ? p.name : 'Contact';
+      return `<button data-go="${i}" aria-label="${esc(label)}" style="--c:${p ? p.color : i === 0 ? '#eef2fb' : '#38bdf8'}"><span>${esc(label)}</span></button>`;
     }).join('');
-    bind(); animate();
+    $$('#pager button').forEach(b => b.onclick = () => go(+b.dataset.go));
+    mapNodes(); legend(); bind();
+    seen.clear(); setCur(cur, true);
   }
 
   function bind() {
-    $$('.p-sheet>button').forEach(b => b.onclick = () => { const s = b.parentElement, o = !s.classList.contains('open'); s.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.querySelector('span').textContent = o ? T('less') : T('more'); setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 600); });
+    $$('.p-sheet>button').forEach(b => b.onclick = () => { const s = b.parentElement, o = !s.classList.contains('open'); s.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.querySelector('span').textContent = o ? T('less') : T('more'); if (o) setTimeout(() => s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 250); });
+    $$('.shot').forEach(b => b.onclick = () => lightbox(b.dataset.g, +b.dataset.i));
+    const ce = $('#cityEmbed'); if (ce) ce.querySelector('.enter-city').onclick = () => { ce.classList.add('live'); ce.insertAdjacentHTML('afterbegin', '<iframe src="city/" title="Dev Sensei City" allow="fullscreen"></iframe>'); };
     const ba = $('#ba'); if (ba) ba.querySelector('input').oninput = e => ba.style.setProperty('--x', e.target.value + '%');
   }
-  $$('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('lang', lang); const y = scrollY; render(); scrollTo(0, y); }));
 
-  /* ---------- motion ---------- */
-  let lenis = null, triggers = [];
-  function animate() {
-    triggers.forEach(t => t.kill()); triggers = [];
-    if (reduce || !window.gsap || !window.ScrollTrigger) { $$('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); finalState(); return; }
-    gsap.registerPlugin(ScrollTrigger);
-    const T2 = (o) => { const t = ScrollTrigger.create(o); triggers.push(t); return t; };
-    ['.stat-row', '.chain', '.specs', '.inside'].forEach(sel => $$(sel).forEach(g => { [...g.children].forEach((k, i) => k.dataset.d = i * 0.08); }));
-    $$('.rv').forEach(el => T2({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: 'expo.out', delay: (+el.dataset.d || 0) }) }));
-    // count-up
-    $$('.stat b[data-to]').forEach(b => T2({ trigger: b, start: 'top 90%', once: true, onEnter: () => { const to = +b.dataset.to, o = { v: 0 }; gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => b.textContent = num(Math.round(o.v), lang) + b.dataset.suf }); } }));
-    $$('[data-count]').forEach(b => T2({ trigger: b, start: 'top 90%', once: true, onEnter: () => { const to = +b.dataset.count, o = { v: 0 }; gsap.to(o, { v: to, duration: 1.8, ease: 'power3.out', onUpdate: () => b.textContent = num(Math.round(o.v), lang) }); } }));
-    // chain line draws with scroll
-    const ch = $('#chain'); T2({ trigger: ch, start: 'top 80%', end: 'bottom 50%', scrub: true, onUpdate: s => ch.style.setProperty('--p', s.progress) });
-    // product visuals: parallax lift
-    $$('.p-visual').forEach(v => { T2({ trigger: v, start: 'top bottom', end: 'bottom top', scrub: true, onUpdate: s => { v.style.transform = `translateY(${(0.5 - s.progress) * 40}px)`; } }); });
-    // anti-gaspi bars grow
-    $$('.bar').forEach((b, i) => T2({ trigger: b.closest('.p-visual'), start: 'top 70%', once: true, onEnter: () => gsap.to(b, { '--g': 1, duration: 1.4, ease: 'expo.out', delay: i * .35 }) }));
-    // dev sensei: exploded floors on scroll + city zoom
-    $$('.stack3d').forEach(st => T2({ trigger: st, start: 'top 85%', end: 'bottom 30%', scrub: true, onUpdate: s => st.style.setProperty('--gap', (14 + s.progress * 30) + 'px') }));
-    $$('.tower-img img').forEach(im => T2({ trigger: im, start: 'top bottom', end: 'bottom top', scrub: true, onUpdate: s => im.style.setProperty('--z', 1.14 - s.progress * 0.1) }));
-    // teams slider sweeps once to show it moves
-    const ba = $('#ba'); if (ba) T2({ trigger: ba, start: 'top 70%', once: true, onEnter: () => { const o = { x: 50 }; gsap.timeline().to(o, { x: 22, duration: .9, ease: 'power2.inOut', onUpdate: () => ba.style.setProperty('--x', o.x + '%') }).to(o, { x: 64, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { ba.style.setProperty('--x', o.x + '%'); ba.querySelector('input').value = o.x; } }); } });
-    // reel chat bubbles appear one by one
-    $$('.tg').forEach(tg => T2({ trigger: tg, start: 'top 75%', once: true, onEnter: () => gsap.to(tg.querySelectorAll('.b'), { opacity: 1, y: 0, duration: .5, ease: 'power2.out', stagger: .45 }) }));
-    // belts fill
-    $$('.belt .track b').forEach((b, i) => T2({ trigger: b, start: 'top 90%', once: true, onEnter: () => gsap.to(b, { '--g': 1, duration: 1.2, ease: 'expo.out', delay: i * .15 }) }));
-    // mission control predictions light up
-    $$('.mc .pred i').forEach((b, i) => { b.style.opacity = .15; });
-    $$('.mc').forEach(m => T2({ trigger: m, start: 'top 75%', once: true, onEnter: () => gsap.to(m.querySelectorAll('.pred i'), { opacity: 1, duration: .25, stagger: .05 }) }));
-    // hero entrance
-    gsap.from('.hero .kicker, .hero .name, .hero .title, .hero .sub, .hero .cta, .hero .targets', { opacity: 0, y: 24, duration: 1, ease: 'expo.out', stagger: .08 });
-    ScrollTrigger.refresh();
+  function go(i, instant) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: instant || reduce ? 'auto' : 'smooth' });
+    setCur(i);
   }
-  function finalState() { $$('.bar').forEach(b => b.style.setProperty('--g', 1)); $$('.belt .track b').forEach(b => b.style.setProperty('--g', 1)); $$('.tg .b').forEach(b => { b.style.opacity = 1; b.style.transform = 'none'; }); }
-
-  function initScroll() {
-    if (reduce || !window.Lenis) return;
-    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-    if (window.ScrollTrigger) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
-    else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
-    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href'); const t = id === '#top' ? 0 : document.querySelector(id); if (t == null) return; e.preventDefault(); lenis.scrollTo(t, { offset: -10 }); history.replaceState(null, '', id); });
+  function setCur(i, force) {
+    if (i === cur && !force && slides[i].classList.contains('on')) return;
+    cur = i;
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    $$('#pager button').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    $('#prev').disabled = i === 0; $('#next').disabled = i === slides.length - 1;
+    document.body.classList.toggle('at-home', i === 0);
+    const id = slides[i].id, h = i === 0 ? location.pathname + location.search : '#' + id;
+    history.replaceState(null, '', h);
+    play(slides[i]);
   }
-  const nav = $('#nav'); addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
 
-  render(); initScroll();
-  // honour a deep link like /#find-travail once layout has settled
-  if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => { lenis ? lenis.scrollTo(t, { immediate: true, offset: -10 }) : t.scrollIntoView(); }, 120); }
+  // which slide is in view (swipe, trackpad, keyboard)
+  let t0;
+  deck.addEventListener('scroll', () => { clearTimeout(t0); t0 = setTimeout(() => { const i = Math.round(deck.scrollLeft / deck.clientWidth); if (i !== cur) setCur(i); }, 90); }, { passive: true });
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') go(0);
+  });
+  $('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const i = id === '' || id === 'top' ? 0 : slides.findIndex(s => s.id === id);
+    if (i < 0) return; e.preventDefault(); go(i);
+  });
+  $$('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('lang', lang); render(); go(cur, true); }));
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); deck.scrollTo({ left: cur * deck.clientWidth }); }, 120); });
+
+  /* ---------- motion: each slide plays its animation the first time it is shown ---------- */
+  const tw = (o, v) => window.gsap ? gsap.to(o, v) : (Object.assign(o, Object.fromEntries(Object.entries(v).filter(([k]) => !['duration', 'ease', 'delay', 'stagger', 'onUpdate'].includes(k)))), v.onUpdate && v.onUpdate());
+  function count(b, to) { if (reduce || !window.gsap) { b.textContent = num(to, lang); return; } const o = { v: 0 }; gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => b.textContent = num(Math.round(o.v), lang) }); }
+  function play(s) {
+    if (seen.has(s)) return; seen.add(s);
+    const G = window.gsap && !reduce;
+    if (s.classList.contains('map-slide')) {
+      if (G) {
+        gsap.from(s.querySelectorAll('.map-head > *'), { opacity: 0, y: 20, duration: .9, ease: 'expo.out', stagger: .08 });
+        gsap.from(s.querySelectorAll('.node'), { opacity: 0, scale: .4, duration: .9, ease: 'back.out(1.6)', stagger: .07, delay: .15 });
+        gsap.from('#mapSvg', { opacity: 0, duration: 1.2, delay: .5 });
+      }
+      return;
+    }
+    s.querySelectorAll('[data-count]').forEach(b => count(b, +b.dataset.count));
+    s.querySelectorAll('.bar').forEach((b, i) => G ? gsap.to(b, { '--g': 1, duration: 1.4, ease: 'expo.out', delay: .4 + i * .35 }) : b.style.setProperty('--g', 1));
+    s.querySelectorAll('.belt .track b').forEach((b, i) => G ? gsap.to(b, { '--g': 1, duration: 1.2, ease: 'expo.out', delay: .3 + i * .15 }) : b.style.setProperty('--g', 1));
+    const tg = s.querySelectorAll('.tg .b'); if (tg.length) G ? gsap.to(tg, { opacity: 1, y: 0, duration: .5, ease: 'power2.out', stagger: .45, delay: .3 }) : tg.forEach(b => { b.style.opacity = 1; b.style.transform = 'none'; });
+    const pr = s.querySelectorAll('.mc .pred i'); if (pr.length && G) { pr.forEach(b => b.style.opacity = .15); gsap.to(pr, { opacity: 1, duration: .25, stagger: .05, delay: .4 }); }
+    const ba = s.querySelector('#ba'); if (ba && G) { const o = { x: 50 }; gsap.timeline({ delay: .5 }).to(o, { x: 22, duration: .9, ease: 'power2.inOut', onUpdate: () => ba.style.setProperty('--x', o.x + '%') }).to(o, { x: 64, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { ba.style.setProperty('--x', o.x + '%'); ba.querySelector('input').value = o.x; } }); }
+  }
+
+  render();
+  // deep link like /#find-travail opens that slide
+  const start = location.hash.length > 1 ? slides.findIndex(s => s.id === location.hash.slice(1)) : 0;
+  requestAnimationFrame(() => go(start > 0 ? start : 0, true));
 })();

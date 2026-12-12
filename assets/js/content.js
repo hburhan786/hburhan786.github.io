@@ -5,6 +5,14 @@
 window.SITE = {
   ui: {
     fr: {
+      navCity: "La ville", profile: "Mon profil", back: "Retour aux projets",
+      mapKicker: "Burhanuddin HOZEFA · Agents IA",
+      mapTitle: "8 projets. <b>Un seul système.</b>",
+      mapHint: "Touchez un projet ou glissez",
+      lgBuild: "construit par Dev Sensei", lgFeed: "envoie des idées", lgBranch: "même filiale (PME)",
+      prev: "Projet précédent", next: "Projet suivant", home: "Vue d'ensemble",
+      howProfile: "Ma méthode : une équipe d'agents IA",
+      photos: "Photos", shots: "Captures réelles", shotsHint: "Touchez pour agrandir",
       navProjects: "Projets", navTour: "Visite guidée", navContact: "Contact",
       heroKicker: "Jeune diplômé · Agents IA · Automatisation",
       heroTitle: "Je construis des agents IA<br>qui font vraiment le travail.",
@@ -28,6 +36,14 @@ window.SITE = {
       tourSoon: "La visite guidée arrive très bientôt."
     },
     en: {
+      navCity: "The city", profile: "My profile", back: "Back to projects",
+      mapKicker: "Burhanuddin HOZEFA · AI agents",
+      mapTitle: "8 projects. <b>One system.</b>",
+      mapHint: "Tap a project or swipe",
+      lgBuild: "built by Dev Sensei", lgFeed: "sends ideas", lgBranch: "same branch (SMBs)",
+      prev: "Previous project", next: "Next project", home: "Overview",
+      howProfile: "My method: a team of AI agents",
+      photos: "Photos", shots: "Real screenshots", shotsHint: "Tap to enlarge",
       navProjects: "Projects", navTour: "Guided tour", navContact: "Contact",
       heroKicker: "Recent graduate · AI agents · Automation",
       heroTitle: "I build AI agents<br>that actually do the work.",
@@ -67,6 +83,40 @@ window.SITE = {
     { n: "Serenity", c: "#34d399", fr: "Les tests de bout en bout", en: "End-to-end tests" },
     { n: "Plato", c: "#e5e7eb", fr: "La mémoire de tout ce qui a été fait", en: "Memory of everything done" }
   ],
+
+  // home map: one big real number per project (same figures as the specs below)
+  map: {
+    "find-travail": { icon: "brief", v: "11", fr: "agents", en: "agents" },
+    "anti-gaspi": { icon: "leaf", v: "−73 %", en_v: "−73%", fr: "gaspillage · backtest", en: "waste · backtest" },
+    "dev-sensei": { icon: "tower", v: "7", fr: "agents au siège", en: "HQ agents" },
+    "reel-brain": { icon: "play", v: "20", fr: "images / reel", en: "frames / reel" },
+    "teams-digest": { icon: "chat", v: "−60 %", en_v: "−60%", fr: "temps de lecture", en: "reading time" },
+    "mission-control": { icon: "chart", v: "7", fr: "agents planifiés", en: "scheduled agents" },
+    "lead-finder": { icon: "search", v: "730", fr: "prospects", en: "leads" },
+    "academy": { icon: "cap", v: "36", fr: "missions", en: "missions" }
+  },
+
+  // real screenshots of the dashboards as built (Find Travail offers are demo data; counts are real)
+  shots: {
+    "find-travail": [
+      { f: "ft-today", w: 1280, h: 800, fr: "L'app Find Travail : le résultat du travail de nuit des agents", en: "The Find Travail app: what the agents did overnight" },
+      { f: "ft-charts", w: 1160, h: 720, fr: "De 913 offres collectées à la liste du jour", en: "From 913 offers collected to today's list" },
+      { f: "ft-list", w: 1160, h: 420, fr: "La liste du jour, classée (offres de démonstration)", en: "Today's ranked list (demo offers)" }
+    ],
+    "dev-sensei": [
+      { f: "city-day", w: 1280, h: 800, fr: "Dev Sensei City : un immeuble par entreprise", en: "Dev Sensei City: one building per company" },
+      { f: "city-night", w: 1280, h: 800, fr: "La nuit, à l'heure de Paris", en: "At night, on Paris time" },
+      { f: "city-hq", w: 1280, h: 800, fr: "Le siège en vue éclatée : un étage par agent", en: "Headquarters, exploded: one floor per agent" },
+      { f: "opt-lab", w: 1280, h: 800, fr: "Claude Optimisations Lab : chaque astuce qui fait aller Claude plus loin", en: "Claude Optimisations Lab: every trick that makes Claude go further" }
+    ],
+    "reel-brain": [
+      { f: "reel-lab", w: 1280, h: 800, fr: "Reel Brain Lab : les 34 reels analysés, en 3D", en: "Reel Brain Lab: the 34 reels analysed, in 3D" }
+    ],
+    "academy": [
+      { f: "academy", w: 1280, h: 800, fr: "La montagne des 36 missions", en: "The mountain of 36 missions" },
+      { f: "academy-mission", w: 1180, h: 950, fr: "Mission du jour, semaine et ceintures", en: "Today's mission, the week and the belts" }
+    ]
+  },
 
   projects: [
     {
@@ -162,7 +212,7 @@ window.SITE = {
       eyebrow: { fr: "Bot IA · Veille", en: "AI bot · Research" },
       tagline: { fr: "J'envoie un reel Instagram, je reçois une analyse honnête et un brief pour le construire.", en: "I send an Instagram reel and get an honest analysis plus a brief to build it." },
       specs: [
-        { v: "~5 ct", en_v: "~5¢", fr: "par reel analysé", en: "per reel analysed" },
+        { v: "~0,15 $", en_v: "~$0.15", fr: "de coût API par reel (mesuré)", en: "API cost per reel (measured)" },
         { v: "20", fr: "images extraites par reel", en: "frames pulled per reel" },
         { v: "24/7", fr: "en ligne sur Telegram", en: "live on Telegram" }
       ],
@@ -172,7 +222,7 @@ window.SITE = {
         en: ["Downloads the reel sent on Telegram", "Transcribes the audio and pulls up to 20 frames", "Claude judges: legit or not, useful for me, first step", "/brief writes a build brief; a 3D lab tracks every reel"]
       },
       gains: {
-        money: { fr: "Environ 5 centimes par reel, hébergement environ 5 $ par mois.", en: "About 5 cents per reel, hosting about $5 a month." },
+        money: { fr: "Environ 0,15 $ d'API par reel (coût mesuré par le bot), hébergement environ 5 $ par mois.", en: "About $0.15 of API per reel (cost logged by the bot), hosting about $5 a month." },
         time: { fr: "Une analyse en une minute au lieu de recherches à la main.", en: "An analysis in a minute instead of manual research." },
         life: { fr: "Plusieurs projets de cette page sont nés d'un reel, ce site compris.", en: "Several projects on this page started from a reel, this website included." }
       },
