@@ -7,7 +7,7 @@ window.SITE = {
     fr: {
       navCity: "La ville", profile: "Mon profil", back: "Retour aux projets",
       mapKicker: "Burhanuddin HOZEFA · Agents IA",
-      mapTitle: "8 projets. <b>Un seul système.</b>",
+      mapTitle: "9 projets. <b>Un seul système.</b>",
       mapHint: "Faites tourner l'anneau · touchez un projet",
       vSkip: "Passer", vLoading: "Chargement de la vidéo", vSoundOn: "Activer le son", vReplay: "Voir la vidéo",
       lgBuild: "construit par Dev Sensei", lgFeed: "envoie des idées", lgBranch: "même filiale (PME)",
@@ -39,7 +39,7 @@ window.SITE = {
     en: {
       navCity: "The city", profile: "My profile", back: "Back to projects",
       mapKicker: "Burhanuddin HOZEFA · AI agents",
-      mapTitle: "8 projects. <b>One system.</b>",
+      mapTitle: "9 projects. <b>One system.</b>",
       mapHint: "Spin the ring · tap a project",
       vSkip: "Skip", vLoading: "Loading the video", vSoundOn: "Sound on", vReplay: "Watch the video (in French)",
       lgBuild: "built by Dev Sensei", lgFeed: "sends ideas", lgBranch: "same branch (SMBs)",
@@ -91,6 +91,7 @@ window.SITE = {
     "find-travail": { icon: "brief", v: "11", fr: "agents", en: "agents" },
     "anti-gaspi": { icon: "leaf", v: "−73 %", en_v: "−73%", fr: "gaspillage · backtest", en: "waste · backtest" },
     "dev-sensei": { icon: "tower", v: "7", fr: "agents au siège", en: "HQ agents" },
+    "opt-lab": { icon: "bolt", v: "20", fr: "optimisations", en: "optimisations" },
     "reel-brain": { icon: "play", v: "20", fr: "images / reel", en: "frames / reel" },
     "teams-digest": { icon: "chat", v: "−60 %", en_v: "−60%", fr: "temps de lecture", en: "reading time" },
     "mission-control": { icon: "chart", v: "7", fr: "agents planifiés", en: "scheduled agents" },
@@ -110,6 +111,9 @@ window.SITE = {
       { f: "city-night", w: 1280, h: 800, fr: "La nuit, à l'heure de Paris", en: "At night, on Paris time" },
       { f: "city-hq", w: 1280, h: 800, fr: "Le siège en vue éclatée : un étage par agent", en: "Headquarters, exploded: one floor per agent" },
       { f: "opt-lab", w: 1280, h: 800, fr: "Claude Optimisations Lab : chaque astuce qui fait aller Claude plus loin", en: "Claude Optimisations Lab: every trick that makes Claude go further" }
+    ],
+    "opt-lab": [
+      { f: "opt-lab", w: 1280, h: 800, fr: "Le tableau de bord : chaque optimisation, sa date et son effet", en: "The dashboard: every optimisation, its date and its effect" }
     ],
     "reel-brain": [
       { f: "reel-lab", w: 1280, h: 800, fr: "Reel Brain Lab : les 34 reels analysés, en 3D", en: "Reel Brain Lab: the 34 reels analysed, in 3D" }
@@ -208,6 +212,33 @@ window.SITE = {
         en: ["Open the public repo github.com/hburhan786/EntAI", "Copy the skills/ folder into your Claude Skills", "Copy claude-code/agents/ into ~/.claude/agents", "Set \"agent\": \"malik\" in your Claude Code settings", "Type \"Malik, new idea: …\""]
       },
       why: { fr: "Il montre comment manager des agents IA comme une vraie équipe, avec des rôles, des contre-pouvoirs et une mémoire.", en: "It shows how to manage AI agents like a real team, with roles, checks and balances, and memory." }
+    },
+    {
+      id: "opt-lab", name: "Claude Optimisations Lab", color: "#a3e635", visual: "optlab",
+      eyebrow: { fr: "Productivité IA · Labo", en: "AI productivity · Lab" },
+      tagline: { fr: "Le labo qui fait aller Claude plus loin : chaque astuce testée, mesurée, puis gardée ou rejetée.", en: "The lab that makes Claude go further: every trick tested, measured, then kept or dropped." },
+      specs: [
+        { v: "20", fr: "optimisations en service", en: "optimisations live" },
+        { v: "13", fr: "outils testés, 3 gardés", en: "tools tested, 3 kept" },
+        { v: "0 €", fr: "modèles de secours gratuits (Gemini)", en: "free fallback models (Gemini)" }
+      ],
+      problem: { fr: "Un abonnement Claude a une limite par semaine. Sans méthode, on la brûle en longues conversations et en outils à la mode qui n'apportent rien.", en: "A Claude plan has a weekly limit. Without a method you burn it on long chats and trendy tools that add nothing." },
+      does: {
+        fr: ["Mémoire : un seul cerveau partagé, un journal commun et une archive, pour ne jamais tout réexpliquer", "Tokens : passage de relais court au lieu de longues conversations, un CLAUDE.md par projet", "Modèles : le bon modèle par employé, et des modèles Gemini gratuits via OmniRoute pour les tâches simples", "Outils : chaque outil vu dans un reel est testé, puis gardé ou rejeté avec la raison"],
+        en: ["Memory: one shared brain, a common journal and an archive, so nothing is explained twice", "Tokens: short handovers instead of long chats, a CLAUDE.md per project", "Models: the right model per employee, and free Gemini models through OmniRoute for simple jobs", "Tools: every tool seen in a reel is tested, then kept or dropped with the reason"]
+      },
+      gains: {
+        money: { fr: "0 € de plus : modèles de secours gratuits, aucun outil payant.", en: "€0 extra: free fallback models, no paid tools." },
+        time: { fr: "Les longues conversations sont remplacées par des passages de relais courts.", en: "Long chats are replaced by short handovers." },
+        life: { fr: "Je sais ce qui marche vraiment, preuves à l'appui, au lieu de croire les promesses des reels.", en: "I know what really works, with proof, instead of trusting reel promises." }
+      },
+      status: { fr: "En service depuis le 12 décembre 2026 : un tableau de bord vivant, mis à jour à chaque décision.", en: "Live since 12 December 2026: a live dashboard, updated with every decision." },
+      stack: ["Claude Code", "OmniRoute", "Gemini (gratuit)", "Hooks", "Artifacts database"],
+      repro: {
+        fr: ["Tenir une liste : chaque astuce avec sa date, son effet et son statut", "Écrire un CLAUDE.md dans chaque projet", "Couper les longues conversations par un résumé de passage", "Installer OmniRoute pour des modèles gratuits sur les tâches simples", "Tester chaque nouvel outil avant de le garder"],
+        en: ["Keep a list: each trick with its date, effect and status", "Write a CLAUDE.md in every project", "Cut long chats with a handover summary", "Install OmniRoute for free models on simple jobs", "Test every new tool before keeping it"]
+      },
+      why: { fr: "Il prouve que je sais utiliser l'IA avec méthode et maîtriser son coût, pas seulement la faire tourner.", en: "It shows I can use AI with method and keep its cost under control, not just run it." }
     },
     {
       id: "reel-brain", name: "Reel Brain", color: "#22d3ee", visual: "reel",
