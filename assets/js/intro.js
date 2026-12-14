@@ -40,6 +40,7 @@
   addEventListener('keydown', e => { if (body.classList.contains('intro-on') && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); close(); } }, true);
   document.getElementById('replay').onclick = open;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const home = !location.hash || location.hash === '#top';
+  const h0 = new URL((performance.getEntriesByType('navigation')[0] || {}).name || location.href).hash;
+  const home = !h0 || h0 === '#top';
   if (home && !reduce) open();
 })();

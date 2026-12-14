@@ -57,6 +57,10 @@
         <tr><th>${lang === 'fr' ? 'Commerce' : 'Business'}</th><th>${lang === 'fr' ? 'Ville' : 'Town'}</th><th>Type</th><th>${lang === 'fr' ? 'Multi-sites' : 'Multi-site'}</th><th>${lang === 'fr' ? 'Confiance' : 'Confidence'}</th><th>${lang === 'fr' ? 'Statut' : 'Status'}</th></tr>
         ${[['Épicerie A', 'Vitry', 'Épicerie', '4', 'Haute'], ['Restaurant B', 'Ivry', 'Restaurant', '2', 'Haute'], ['Grossiste C', 'Chevilly', 'Grossiste', '1', 'Moyenne+'], ['Supérette D', 'Créteil', 'Supérette', '3', 'Haute']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="${r[4] === 'Haute' ? 'hi' : ''}">${lang === 'fr' ? r[4] : (r[4] === 'Haute' ? 'High' : 'Medium+')}</td><td>${lang === 'fr' ? 'À contacter' : 'To contact'}</td></tr>`).join('')}
       </table></div></div></div>`,
+    optlab: p => `<div><div class="belts">${[['Mémoire', 'Memory', '#38bdf8', 5], ['Tokens', 'Tokens', '#a3e635', 5], ['Modèles', 'Models', '#a78bfa', 4], ['Méthode', 'Workflow', '#f472b6', 6]].map(b => `<div class="belt"><span>${lang === 'fr' ? b[0] : b[1]}</span><div class="track"><b style="--w:${b[3] * 16};--bc:${b[2]}"></b></div><em>${b[3]}</em></div>`).join('')}</div>
+      <div class="term"><span>$</span> claude-cheap <i>${lang === 'fr' ? '« tâche simple »' : '"simple job"'}</i><br><small>→ Gemini ${lang === 'fr' ? '(gratuit) · ~6 s' : '(free) · ~6 s'}</small></div>
+      <div class="tools">${[['Claude Code Setup', 'k'], ['skill-creator', 'k'], ['Agent Skills', 'k'], ['Graphify', 'p'], ['floorplan', 'p'], ['Ponytail', 'p'], ['claude-mem', 'd'], ['Unslop', 'd'], ['Everything Claude Code', 'd'], ['Codex plugin', 'd'], ['Agent Reach', 'd'], ['Elephant Goldfish', 'd'], ['i-have-adhd', 'd']].map(t => `<span class="tl ${t[1]}">${t[0]}</span>`).join('')}</div><p class="tl-key">${lang === 'fr' ? 'Vert : gardé · jaune : à tester · barré : rejeté' : 'Green: kept · yellow: to test · struck: dropped'}</p></div>
+      <span class="badge-demo">${lang === 'fr' ? 'Chiffres réels' : 'Real numbers'}</span>`,
     academy: p => `<div><div class="belts">${[['Blanche', 'White', '#ece8df', 13], ['Verte', 'Green', '#5cc28d', 9], ['Marron', 'Brown', '#b9824f', 8], ['Noire', 'Black', '#8f95ff', 6]].map(b => `<div class="belt"><span>${lang === 'fr' ? 'Ceinture ' + b[0].toLowerCase() : b[1] + ' belt'}</span><div class="track"><b style="--w:100;--bc:${b[2]}"></b></div><em>${b[3]}</em></div>`).join('')}</div>
       <div class="dojo" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i class="${i < 13 ? 'b' : ''}" style="${i < 13 ? '' : ''}"></i>`).join('')}</div></div><span class="badge-demo">${lang === 'fr' ? '36 missions : réel ; progression : démo' : '36 missions: real; progress: demo'}</span>`
   };
@@ -70,7 +74,8 @@
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     chart: '<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.5"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
-    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>'
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
   };
   const svgI = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ''}</svg>`;
 
@@ -282,8 +287,9 @@
   }
 
   window.HOME = { go: i => go(i), lang: () => lang, svgI, idx: id => S.projects.findIndex(p => p.id === id) + 1, active: () => cur === 0 };
+  const want = location.hash.slice(1);   // read before render(), which resets the URL to the home slide
   render();
   // deep link like /#find-travail opens that slide
-  const start = location.hash.length > 1 ? slides.findIndex(s => s.id === location.hash.slice(1)) : 0;
+  const start = want ? slides.findIndex(s => s.id === want) : 0;
   requestAnimationFrame(() => go(start > 0 ? start : 0, true));
 })();
