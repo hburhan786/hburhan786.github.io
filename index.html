@@ -17,7 +17,8 @@
 </head>
 <body class="deck-page">
 <div class="intro" id="intro" role="dialog" aria-label="Vidéo de présentation">
-  <video id="introVideo" src="assets/video/promo-fr.mp4" poster="assets/video/poster.jpg" muted playsinline preload="auto"></video>
+  <video id="introVideo" data-src="assets/video/promo-fr.mp4" poster="assets/video/poster.jpg" muted playsinline preload="none"></video>
+  <div class="intro-load" id="introLoad"><span data-i="vLoading">Chargement de la vidéo</span><b><i id="introLoadBar"></i></b></div>
   <div class="intro-ui">
     <button class="intro-sound" id="introSound" aria-pressed="false"><span data-i="vSoundOn">Activer le son</span></button>
     <button class="intro-skip" id="introSkip"><span data-i="vSkip">Passer</span> →</button>
