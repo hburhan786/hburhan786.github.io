@@ -1,0 +1,27 @@
+/* Intro: the promo video plays first on the home page (muted, as browsers require), then fades into the ring. */
+(() => {
+  const box = document.getElementById('intro'), v = document.getElementById('introVideo');
+  if (!box || !v) return;
+  const body = document.body, bar = document.getElementById('introBar'), snd = document.getElementById('introSound');
+  const fr = () => (localStorage.getItem('lang') || 'fr') === 'fr';
+  const label = () => { snd.querySelector('span').textContent = v.muted ? (fr() ? 'Activer le son' : 'Sound on') : (fr() ? 'Couper le son' : 'Sound off'); snd.setAttribute('aria-pressed', String(!v.muted)); };
+  function open() {
+    box.classList.remove('out'); body.classList.add('intro-on'); v.currentTime = 0; label();
+    const p = v.play(); if (p && p.catch) p.catch(() => close());   // no autoplay allowed: go straight to the site
+    document.getElementById('introSkip').focus({ preventScroll: true });
+  }
+  function close() {
+    if (!body.classList.contains('intro-on')) return;
+    box.classList.add('out'); v.pause();
+    setTimeout(() => { body.classList.remove('intro-on'); box.classList.remove('out'); }, 800);
+  }
+  v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (100 * v.currentTime / v.duration) + '%'; });
+  v.addEventListener('ended', close);
+  document.getElementById('introSkip').onclick = close;
+  snd.onclick = () => { v.muted = !v.muted; label(); };
+  addEventListener('keydown', e => { if (body.classList.contains('intro-on') && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); close(); } }, true);
+  document.getElementById('replay').onclick = open;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const home = !location.hash || location.hash === '#top';
+  if (home && !reduce) open();
+})();

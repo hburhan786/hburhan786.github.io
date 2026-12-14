@@ -16,6 +16,14 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="deck-page">
+<div class="intro" id="intro" role="dialog" aria-label="Vidéo de présentation">
+  <video id="introVideo" src="assets/video/promo-fr.mp4" poster="assets/video/poster.jpg" muted playsinline preload="auto"></video>
+  <div class="intro-ui">
+    <button class="intro-sound" id="introSound" aria-pressed="false"><span data-i="vSoundOn">Activer le son</span></button>
+    <button class="intro-skip" id="introSkip"><span data-i="vSkip">Passer</span> →</button>
+  </div>
+  <div class="intro-bar"><i id="introBar"></i></div>
+</div>
 <header class="nav solid" id="nav">
   <a class="logo" href="#top" aria-label="Accueil"><span>BH</span></a>
   <nav class="links">
@@ -37,6 +45,7 @@
     <div class="map-head">
       <p class="kicker" data-i="mapKicker"></p>
       <h1 class="map-title" data-i="mapTitle"></h1>
+      <button class="replay" id="replay"><b aria-hidden="true">▶</b> <span data-i="vReplay">Voir la vidéo</span> <small>1 min 10</small></button>
     </div>
     <div class="ring-stage" id="ringStage">
       <canvas id="ring" aria-label="Projets en 3D : faites tourner l'anneau, touchez un projet"></canvas>
@@ -56,5 +65,6 @@
 <script src="assets/js/content.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/home.js" defer></script>
+<script src="assets/js/intro.js" defer></script>
 </body>
 </html>

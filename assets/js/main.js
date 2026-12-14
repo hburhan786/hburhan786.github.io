@@ -245,7 +245,7 @@
   let t0;
   deck.addEventListener('scroll', () => { clearTimeout(t0); t0 = setTimeout(() => { const i = Math.round(deck.scrollLeft / deck.clientWidth); if (i !== cur) setCur(i); }, 90); }, { passive: true });
   addEventListener('keydown', e => {
-    if (e.target.closest('input,textarea')) return;
+    if (e.target.closest('input,textarea') || document.body.classList.contains('intro-on')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
     if (e.key === 'Home') go(0);
