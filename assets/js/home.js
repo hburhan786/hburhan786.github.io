@@ -144,7 +144,7 @@
   const clock = new THREE.Clock(), tmp = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), big = new THREE.Vector3(1.12, 1.12, 1.12);
   function tick() {
     requestAnimationFrame(tick);
-    if (!H.active() && clock.elapsedTime > 2) { clock.getDelta(); return; } // pause when another slide is shown
+    if (document.body.classList.contains('intro-on') || (!H.active() && clock.elapsedTime > 2)) { clock.getDelta(); return; } // pause while the intro video plays or another slide is shown
     const t = clock.getElapsedTime();
     if (!drag) { spin += vel; if (Math.abs(vel) > 0.0022) vel *= 0.97; else if (!reduce) vel = vel < 0 ? -0.0022 : 0.0022; }
     ring.rotation.y = spin;
