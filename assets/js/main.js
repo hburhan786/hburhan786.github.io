@@ -213,7 +213,7 @@
       return `<button data-go="${i}" aria-label="${esc(label)}" style="--c:${p ? p.color : i === 0 ? '#eef2fb' : '#38bdf8'}"><span>${esc(label)}</span></button>`;
     }).join('');
     $$('#pager button').forEach(b => b.onclick = () => go(+b.dataset.go));
-    mapNodes(); legend(); bind();
+    if (window.buildHome) window.buildHome(); bind();
     seen.clear(); setCur(cur, true);
   }
 
@@ -258,7 +258,7 @@
     if (i < 0) return; e.preventDefault(); go(i);
   });
   $$('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('lang', lang); render(); go(cur, true); }));
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); deck.scrollTo({ left: cur * deck.clientWidth }); }, 120); });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { deck.scrollTo({ left: cur * deck.clientWidth }); }, 120); });
 
   /* ---------- motion: each slide plays its animation the first time it is shown ---------- */
   const tw = (o, v) => window.gsap ? gsap.to(o, v) : (Object.assign(o, Object.fromEntries(Object.entries(v).filter(([k]) => !['duration', 'ease', 'delay', 'stagger', 'onUpdate'].includes(k)))), v.onUpdate && v.onUpdate());
@@ -269,8 +269,7 @@
     if (s.classList.contains('map-slide')) {
       if (G) {
         gsap.from(s.querySelectorAll('.map-head > *'), { opacity: 0, y: 20, duration: .9, ease: 'expo.out', stagger: .08 });
-        gsap.from(s.querySelectorAll('.node'), { opacity: 0, scale: .4, duration: .9, ease: 'back.out(1.6)', stagger: .07, delay: .15 });
-        gsap.from('#mapSvg', { opacity: 0, duration: 1.2, delay: .5 });
+        gsap.from('#ringStage', { opacity: 0, scale: .96, duration: 1.4, ease: 'expo.out', delay: .1 });
       }
       return;
     }
@@ -282,6 +281,7 @@
     const ba = s.querySelector('#ba'); if (ba && G) { const o = { x: 50 }; gsap.timeline({ delay: .5 }).to(o, { x: 22, duration: .9, ease: 'power2.inOut', onUpdate: () => ba.style.setProperty('--x', o.x + '%') }).to(o, { x: 64, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { ba.style.setProperty('--x', o.x + '%'); ba.querySelector('input').value = o.x; } }); }
   }
 
+  window.HOME = { go: i => go(i), lang: () => lang, svgI, idx: id => S.projects.findIndex(p => p.id === id) + 1, active: () => cur === 0 };
   render();
   // deep link like /#find-travail opens that slide
   const start = location.hash.length > 1 ? slides.findIndex(s => s.id === location.hash.slice(1)) : 0;

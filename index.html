@@ -38,13 +38,11 @@
       <p class="kicker" data-i="mapKicker"></p>
       <h1 class="map-title" data-i="mapTitle"></h1>
     </div>
-    <div class="map-stage" id="map">
-      <svg class="links-svg" id="mapSvg" aria-hidden="true"></svg>
+    <div class="ring-stage" id="ringStage">
+      <canvas id="ring" aria-label="Projets en 3D : faites tourner l'anneau, touchez un projet"></canvas>
+      <nav class="ring-fallback" id="ringFallback" aria-label="Projets"></nav>
     </div>
-    <div class="map-foot">
-      <ul class="legend" id="legend"></ul>
-      <p class="hint"><span data-i="mapHint"></span> <b aria-hidden="true">→</b></p>
-    </div>
+    <p class="hint ring-hint"><span data-i="mapHint"></span> <b aria-hidden="true">→</b></p>
   </section>
   <!-- project slides + contact are rendered by main.js -->
 </main>
@@ -54,7 +52,9 @@
 <button class="arrow next" id="next" aria-label="Projet suivant">›</button>
 
 <script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/three.min.js" defer></script>
 <script src="assets/js/content.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </body>
 </html>
