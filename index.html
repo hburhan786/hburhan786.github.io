@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Burhanuddin HOZEFA · Agents IA et automatisation</title>
-<meta name="description" content="Burhanuddin HOZEFA, jeune diplômé. Huit projets d'agents IA et d'automatisation construits avec Claude, avec des résultats réels.">
+<meta name="description" content="Burhanuddin HOZEFA, jeune diplômé. Neuf projets d'agents IA et d'automatisation construits avec Claude, avec des résultats réels.">
 <meta property="og:title" content="Burhanuddin HOZEFA · Agents IA et automatisation">
-<meta property="og:description" content="Huit projets construits avec Claude, de l'idée au produit en service.">
+<meta property="og:description" content="Neuf projets construits avec Claude, de l'idée au produit en service.">
 <meta property="og:image" content="https://hburhan786.github.io/assets/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#05070d">
+<meta name="theme-color" content="#0a1219">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="deck-page">
+<canvas id="ring" aria-hidden="true"></canvas>
 <div class="intro" id="intro" role="dialog" aria-label="Vidéo de présentation">
   <video id="introVideo" data-src="assets/video/promo-fr.mp4" poster="assets/video/poster.jpg" muted playsinline preload="none"></video>
   <div class="intro-load" id="introLoad"><span data-i="vLoading">Chargement de la vidéo</span><b><i id="introLoadBar"></i></b></div>
@@ -42,15 +43,19 @@
 
 <main class="deck" id="deck" tabindex="-1">
   <section class="slide map-slide" id="top" data-slide="0" aria-label="Vue d'ensemble">
-    <div class="map-bg" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="map-head">
       <p class="kicker" data-i="mapKicker"></p>
       <h1 class="map-title" data-i="mapTitle"></h1>
       <button class="replay" id="replay"><b aria-hidden="true">▶</b> <span data-i="vReplay">Voir la vidéo</span> <small>1 min 17</small></button>
     </div>
     <div class="ring-stage" id="ringStage">
-      <canvas id="ring" aria-label="Projets en 3D : faites tourner l'anneau, touchez un projet"></canvas>
       <nav class="ring-fallback" id="ringFallback" aria-label="Projets"></nav>
+    </div>
+    <div class="pick" id="pick" aria-live="polite" hidden>
+      <button class="pick-x" id="pickClose" aria-label="Fermer">×</button>
+      <h2 id="pickName"></h2><p id="pickTag"></p>
+      <p class="pick-fig"><b id="pickVal"></b> <span id="pickLab"></span></p>
+      <a class="btn primary" id="pickOpen"></a>
     </div>
     <p class="hint ring-hint"><span data-i="mapHint"></span> <b aria-hidden="true">→</b></p>
   </section>
@@ -65,6 +70,9 @@
 <script src="vendor/three.min.js" defer></script>
 <script src="assets/js/content.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/rain/water.js" defer></script>
+<script src="assets/js/rain/city.js" defer></script>
+<script src="assets/js/rain/rings.js" defer></script>
 <script src="assets/js/home.js" defer></script>
 <script src="assets/js/intro.js" defer></script>
 </body>
