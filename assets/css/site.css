@@ -199,11 +199,12 @@ h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0}
 .prompt b{color:var(--c);font-weight:600}
 
 /* academy */
-.belts{display:grid;gap:14px;width:min(560px,100%)}
+div:has(>.belts){width:min(560px,100%);padding-top:30px}
+.belts{display:grid;gap:14px}
 .belt{display:grid;grid-template-columns:120px 1fr 48px;gap:14px;align-items:center;font-size:14px}
 .belt .track{height:14px;border-radius:99px;background:#1b2b35;overflow:hidden}.belt .track b{display:block;height:100%;width:calc(var(--w)*1%);background:var(--bc);border-radius:99px;transform-origin:left;transform:scaleX(var(--g,0))}
 .belt em{font-style:normal;color:var(--mute);text-align:right}
-.dojo{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;width:min(560px,100%);margin-top:20px}
+.dojo{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;width:min(560px,100%);margin-top:20px}
 .dojo i{aspect-ratio:1;border-radius:6px;background:#1b2b35}.dojo i.b{background:var(--c);opacity:.9}
 
 /* trust + contact */

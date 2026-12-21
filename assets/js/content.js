@@ -96,7 +96,7 @@ window.SITE = {
     "teams-digest": { icon: "chat", v: "−60 %", en_v: "−60%", fr: "temps de lecture", en: "reading time" },
     "mission-control": { icon: "chart", v: "7", fr: "agents planifiés", en: "scheduled agents" },
     "lead-finder": { icon: "search", v: "730", fr: "prospects", en: "leads" },
-    "academy": { icon: "cap", v: "36", fr: "missions", en: "missions" }
+    "academy": { icon: "cap", v: "45", fr: "missions", en: "missions" }
   },
 
   // real screenshots of the dashboards as built (Find Travail offers are demo data; counts are real)
@@ -119,8 +119,8 @@ window.SITE = {
       { f: "reel-lab", w: 1280, h: 800, fr: "Reel Brain Lab : les 34 reels analysés, en 3D", en: "Reel Brain Lab: the 34 reels analysed, in 3D" }
     ],
     "academy": [
-      { f: "academy", w: 1280, h: 800, fr: "La montagne des 36 missions", en: "The mountain of 36 missions" },
-      { f: "academy-mission", w: 1180, h: 950, fr: "Mission du jour, semaine et ceintures", en: "Today's mission, the week and the belts" }
+      { f: "academy", w: 1280, h: 800, fr: "Les 45 missions en orbite autour du parcours", en: "The 45 missions in orbit around the path" },
+      { f: "academy-orbits", w: 1280, h: 800, fr: "Les six thèmes et les 12 certificats visés", en: "The six topics and the 12 certificates to earn" }
     ]
   },
 
@@ -351,27 +351,27 @@ window.SITE = {
     {
       id: "academy", name: "AI Learning Academy", color: "#e5482f", visual: "academy",
       eyebrow: { fr: "Apprentissage · Gamification", en: "Learning · Gamification" },
-      tagline: { fr: "Mon parcours IA en mode jeu : 36 missions, des ceintures et un coach.", en: "My AI learning path as a game: 36 missions, belts and a coach." },
+      tagline: { fr: "Mon parcours IA en mode jeu : 45 missions, six thèmes et un coach.", en: "My AI learning path as a game: 45 missions, six topics and a coach." },
       specs: [
-        { v: "36", fr: "missions", en: "missions" },
-        { v: "4", fr: "ceintures, de blanche à noire", en: "belts, white to black" },
-        { v: "0 €", en_v: "€0", fr: "cours gratuits Claude Academy", en: "free Claude Academy courses" }
+        { v: "45", fr: "missions", en: "missions" },
+        { v: "6", fr: "thèmes, de la théorie à la preuve", en: "topics, from theory to proof" },
+        { v: "0 €", en_v: "€0", fr: "cours gratuits, 12 certificats visés", en: "free courses, 12 certificates to earn" }
       ],
       problem: { fr: "Les cours en ligne s'empilent et on abandonne au bout d'une semaine.", en: "Online courses pile up and you give up after a week." },
       does: {
-        fr: ["Planifie une mission par jour sur les cours gratuits d'Anthropic", "1 h en semaine, 2 h le week-end", "XP, série de jours, ceintures et cérémonie à chaque ceinture", "Un coach « Ask Malik » répond aux questions sur les leçons"],
-        en: ["Plans one mission a day on Anthropic's free courses", "1 hour on weekdays, 2 at weekends", "XP, streaks, belts and a ceremony at each belt", "An \"Ask Malik\" coach answers questions about the lessons"]
+        fr: ["Planifie une mission par jour sur des cours gratuits (Anthropic, Hugging Face, OpenClassrooms)", "1 h en semaine, 2 h le week-end", "XP, série de jours, badges et missions « boss » sur mes propres projets", "Un coach « Ask Malik » répond aux questions sur les leçons"],
+        en: ["Plans one mission a day on free courses (Anthropic, Hugging Face, OpenClassrooms)", "1 hour on weekdays, 2 at weekends", "XP, streaks, badges and \"boss\" missions on my own projects", "An \"Ask Malik\" coach answers questions about the lessons"]
       },
       gains: {
         money: { fr: "0 € : cours gratuits, inclus dans mon abonnement.", en: "€0: free courses, inside my plan." },
         time: { fr: "Un plan clair chaque jour, plus de temps perdu à choisir quoi apprendre.", en: "A clear plan every day, no more time lost choosing what to learn." },
         life: { fr: "Apprendre les fondamentaux de l'IA de façon régulière, et le prouver.", en: "Learning AI fundamentals steadily, and proving it." }
       },
-      status: { fr: "Actif, objectif fin : 4 janvier 2027.", en: "Active, target end: 4 January 2027." },
+      status: { fr: "Actif, objectif fin : janvier 2027.", en: "Active, target end: January 2027." },
       stack: ["Claude Academy", "Artifact app", "Canvas", "Artifacts database"],
       repro: {
-        fr: ["Lister les cours gratuits sur academy.claude.com", "Les découper en sessions de 1 h", "Ajouter XP, séries et ceintures", "Un coach IA pour les questions", "Ne jamais casser la série"],
-        en: ["List the free courses on academy.claude.com", "Split them into 1-hour sessions", "Add XP, streaks and belts", "An AI coach for questions", "Never break the streak"]
+        fr: ["Lister les cours gratuits sur academy.claude.com", "Les découper en sessions de 1 h", "Ajouter XP, séries et badges", "Un coach IA pour les questions", "Ne jamais casser la série"],
+        en: ["List the free courses on academy.claude.com", "Split them into 1-hour sessions", "Add XP, streaks and badges", "An AI coach for questions", "Never break the streak"]
       },
       why: { fr: "La preuve que je continue d'apprendre, chaque jour, avec méthode.", en: "Proof that I keep learning every day, with method." }
     }
