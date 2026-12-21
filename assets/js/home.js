@@ -1,170 +1,108 @@
-// Home: an immersive turning ring of project cards around a glowing Dev Sensei core.
-// Same idea as the Reel Brain Lab ring. Drag to spin, tap a card to open its slide.
+// The scene behind the whole site: a rainy street at night seen through clear glass.
+// Home: gold rings and nine glass project cards. Project pages: the camera walks down the street, light rain.
 (function () {
-  const S = window.SITE, H = window.HOME;
-  const canvas = document.getElementById('ring'), stage = document.getElementById('ringStage'), fb = document.getElementById('ringFallback');
+  const S = window.SITE, H = window.HOME, $ = i => document.getElementById(i);
+  const canvas = $('ring'), stage = $('ringStage'), fb = $('ringFallback'), deck = $('deck'), pick = $('pick'), body = document.body;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const L = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[H.lang()] ?? o.fr) : o;
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const value = p => { const m = S.map[p.id]; return H.lang() === 'en' && m.en_v ? m.en_v : m.v; };
 
-  // plain links: shown when WebGL is missing, and always there for screen readers and keyboards
-  function fallback() {
-    fb.innerHTML = S.projects.map(p => { const m = S.map[p.id]; return `<a href="#${p.id}" style="--c:${p.color}"><span class="ic">${H.svgI(m.icon)}</span><b>${esc(H.lang() === 'en' && m.en_v ? m.en_v : m.v)}</b><small>${esc(m[H.lang()])}</small><em>${esc(p.name)}</em></a>`; }).join('');
-  }
+  // plain links: shown when 3D is missing, and always there for screen readers and keyboards
+  function links() { fb.innerHTML = S.projects.map(p => `<a href="#${p.id}"><span class="ic">${H.svgI(S.map[p.id].icon)}</span><b>${esc(value(p))}</b><small>${esc(S.map[p.id][H.lang()])}</small><em>${esc(p.name)}</em></a>`).join(''); }
 
-  let ok = typeof THREE !== 'undefined';
   let renderer;
-  if (ok) { try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); } catch (e) { ok = false; } }
-  if (!ok) { stage.classList.add('flat'); window.buildHome = fallback; fallback(); return; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); if (!renderer.capabilities.isWebGL2) throw 0; }
+  catch (e) { body.classList.add('no3d'); stage.classList.add('flat'); window.buildHome = links; links(); return; }
+  renderer.autoClear = false; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 400);
+  const city = new City(scene), rings = new Rings(scene, S, () => H.lang()), water = new Water(renderer);
 
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#05070d');
-  scene.fog = new THREE.Fog('#05070d', 15, 34);
-  const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
-  scene.add(new THREE.HemisphereLight('#9fb6ff', '#05070d', 0.6));
-  const key = new THREE.DirectionalLight('#ffffff', 0.8); key.position.set(4, 8, 6); scene.add(key);
+  // two steps: the street and rings first, then the front glass cards that bend that picture
+  const target = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }), full = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false });
+  const copy = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { m: { value: target.texture } }, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 u;uniform sampler2D m;void main(){gl_FragColor=vec4(texture2D(m,u).rgb,0.);}' }));
+  quad.frustumCulled = false; copy.add(quad);
+  rings.setBackground(target.texture); water.uniforms.tS.value = full.texture;
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: '#0a0f1d', metalness: 0.85, roughness: 0.35 }));
-  floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const grid = new THREE.PolarGridHelper(12, 24, 10, 64, '#24195a', '#121a36'); grid.position.y = 0.01; scene.add(grid);
-
-  // the core: Dev Sensei headquarters as a glowing crystal tower
-  const core = new THREE.Group(); core.position.y = 2.1; scene.add(core);
-  const coreMat = new THREE.MeshStandardMaterial({ color: '#1a1040', emissive: '#a78bfa', emissiveIntensity: 1.1, metalness: 0.3, roughness: 0.2 });
-  const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 0), coreMat); orb.scale.y = 1.5; core.add(orb);
-  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, 1), new THREE.MeshBasicMaterial({ color: '#a78bfa', wireframe: true, transparent: true, opacity: 0.3 })); core.add(shell);
-  const torus = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.02, 8, 120), new THREE.MeshBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.6 })); torus.rotation.x = Math.PI / 2.4; core.add(torus);
-  const coreLight = new THREE.PointLight('#a78bfa', 30, 14, 2); core.add(coreLight);
-  const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.5, 0.5, 48), new THREE.MeshStandardMaterial({ color: '#111a2e', metalness: 0.9, roughness: 0.3 })); ped.position.y = 0.25; scene.add(ped);
-
-  // drifting light dust
-  const pN = 900, pPos = new Float32Array(pN * 3), pSeed = [];
-  for (let i = 0; i < pN; i++) pSeed.push([2 + Math.random() * 9, Math.random() * Math.PI * 2, Math.random() * 6, 0.02 + Math.random() * 0.08]);
-  const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-  scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: '#b9a7ff', size: 0.04, transparent: true, opacity: 0.7 })));
-
-  const ring = new THREE.Group(); scene.add(ring);
-  // soft round glow behind each card (no hard rectangle)
-  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, '#ffffffff'); r.addColorStop(.45, '#ffffff66'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; })();
-  let cards = [];
-
-  const img = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-  const iconImg = (k, color) => img('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(H.svgI(k).replace('stroke="currentColor"', `stroke="${color}"`).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ')));
-
-  async function cardTexture(p) {
-    const W = 480, Hh = 820, c = document.createElement('canvas'); c.width = W; c.height = Hh;
-    const g = c.getContext('2d'), col = p.color, m = S.map[p.id], en = H.lang() === 'en';
-    const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
-    rr(0, 0, W, Hh, 40); g.fillStyle = '#0b1222'; g.fill();
-    g.save(); rr(0, 0, W, Hh, 40); g.clip();
-    const shot = S.shots[p.id] && S.shots[p.id][0];
-    const pic = shot ? await img(`assets/shots/${shot.f}.jpg`) : null;
-    if (pic) { // a real screenshot of the project fills the top of the card
-      const h = 300, sw = pic.width, sh = Math.min(pic.height, sw * h / W);
-      g.globalAlpha = 0.9; g.drawImage(pic, 0, 0, sw, sh, 0, 0, W, h); g.globalAlpha = 1;
-      const fade = g.createLinearGradient(0, 120, 0, 310); fade.addColorStop(0, '#0b122200'); fade.addColorStop(1, '#0b1222'); g.fillStyle = fade; g.fillRect(0, 120, W, 200);
-    } else {
-      const gr = g.createRadialGradient(W / 2, 150, 10, W / 2, 150, 300); gr.addColorStop(0, col + 'aa'); gr.addColorStop(1, '#0b122200'); g.fillStyle = gr; g.fillRect(0, 0, W, 360);
-    }
-    const top = g.createLinearGradient(0, 0, 0, 90); top.addColorStop(0, '#0b1222dd'); top.addColorStop(1, '#0b122200'); g.fillStyle = top; g.fillRect(0, 0, W, 90);
-    g.restore();
-    g.lineWidth = 5; g.strokeStyle = col; rr(3, 3, W - 6, Hh - 6, 38); g.stroke();
-    // icon badge
-    g.beginPath(); g.arc(78, pic ? 300 : 190, 50, 0, Math.PI * 2); g.fillStyle = '#0b1222'; g.fill(); g.lineWidth = 4; g.strokeStyle = col; g.stroke();
-    const ic = await iconImg(m.icon, col); if (ic) g.drawImage(ic, 46, (pic ? 300 : 190) - 32, 64, 64);
-    g.fillStyle = col; g.font = '600 22px Inter, sans-serif'; g.fillText(L(p.eyebrow).toUpperCase().slice(0, 30), 30, 50);
-    // name
-    g.fillStyle = '#ffffff'; g.font = '700 50px Sora, Inter, sans-serif';
-    const words = p.name.split(' '); let line = '', y = pic ? 420 : 330, n = 0;
-    for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W - 60 && line) { g.fillText(line, 30, y); y += 56; line = w; n++; } else line = t; }
-    g.fillText(line, 30, y);
-    // the big real number
-    g.fillStyle = col; g.font = '800 92px Sora, Inter, sans-serif'; g.fillText(en && m.en_v ? m.en_v : m.v, 30, y + 130);
-    g.fillStyle = '#b7c2dc'; g.font = '500 26px Inter, sans-serif'; g.fillText(m[H.lang()], 30, y + 172);
-    // footer: open
-    g.fillStyle = '#ffffff14'; rr(30, Hh - 92, W - 60, 60, 30); g.fill();
-    g.fillStyle = '#eef2fb'; g.font = '600 24px Inter, sans-serif'; g.fillText(en ? 'Open the project  →' : 'Voir le projet  →', 58, Hh - 53);
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
+  // quality follows the device: resolution drops before smoothness does
+  let W, Hh, narrow, q = 1;
+  function size() {
+    W = innerWidth; Hh = innerHeight; narrow = W / Hh < .9;
+    const dpr = Math.min(devicePixelRatio || 1, 2), s = Math.max(.7, Math.min(dpr, 1.6) * q), w = Math.round(W * s), h = Math.round(Hh * s);
+    renderer.setPixelRatio(Math.max(1, dpr * (.6 + .4 * q))); renderer.setSize(W, Hh, false); target.setSize(w, h); full.setSize(w, h); rings.res.set(w, h);
+    city.resize(W * .5 * Math.max(q, .6), Hh * .5 * Math.max(q, .6)); water.resize(W, Hh, Math.min(dpr, 1.5) * (q < .6 ? .7 : 1));
+    rings.px.value = Hh * s / 100; rings.layout(narrow);
+    cam.aspect = W / Hh; cam.fov = narrow ? 62 : 46; cam.updateProjectionMatrix();
   }
 
-  let R = 6.2;
-  async function build() {
-    fallback();
-    for (const c of cards) { ring.remove(c); c.traverse(o => { o.geometry && o.geometry.dispose(); if (o.material) { o.material.map && o.material.map.dispose(); o.material.dispose(); } }); }
-    cards = [];
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const list = S.projects, n = list.length;
-    for (let i = 0; i < n; i++) {
-      const p = list[i], a = (i / n) * Math.PI * 2 + Math.PI / 2, col = new THREE.Color(p.color);
-      const gr = new THREE.Group();
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.73), new THREE.MeshBasicMaterial({ map: await cardTexture(p), transparent: true, side: THREE.DoubleSide }));
-      const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.4), new THREE.MeshBasicMaterial({ color: col, map: glowTex, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
-      glow.position.z = -0.05; gr.add(glow, face);
-      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.5, 6), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.7 })); beam.position.y = -2.1; gr.add(beam);
-      const halo = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.4, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8, side: THREE.DoubleSide })); halo.rotation.x = -Math.PI / 2; halo.position.y = -2.85; gr.add(halo);
-      gr.userData = { p, a, face, glow, halo, phase: i * 0.8 };
-      ring.add(gr); cards.push(gr);
-    }
-    place();
+  let spin = 0, vel = 0, t = 40, mx = 0, my = 0, amount = 1, walk = 0, drag = null, odd = 0;
+  const page = () => deck.clientWidth ? deck.scrollLeft / deck.clientWidth : 0;
+  function update(dt, ease) {
+    t += dt; if (!drag) { spin += (rings.selected ? 0 : dt * .09) + vel * dt; vel *= Math.exp(-dt * 1.8); }
+    walk += (page() - walk) * ease; const away = Math.min(1, Math.max(0, walk));
+    cam.position.set(mx * .5 + Math.sin(t * .13) * .22, 2.35 + my * .2 + Math.sin(t * .17) * .08, (narrow ? 11 : 12) - away * 8 - Math.max(0, walk - 1) * 4.2);
+    cam.lookAt(mx * .2, narrow ? 4.4 : 4, cam.position.z - 18); cam.updateMatrixWorld();
+    city.U.t.value = t; rings.update(t, spin, cam, city, narrow, ease, away);
+    amount += ((rings.selected || away > .5 ? .3 : 1) - amount) * Math.min(1, dt * 2 + (ease === 1 ? 1 : 0)); water.amount = amount; city.rain.value = .35 + .65 * amount;
+    water.uniforms.t.value = t; water.step(dt);
   }
-  function place() { cards.forEach(c => { const a = c.userData.a; c.position.set(Math.cos(a) * R, 2.9, Math.sin(a) * R); }); }
+  function render() {
+    odd ^= 1; if ((q > .8 && H.active()) || odd || reduce) city.reflect(renderer, cam);
+    renderer.setRenderTarget(target); renderer.setClearColor(0, 1); renderer.clear(); cam.layers.set(0); renderer.render(scene, cam);
+    renderer.setRenderTarget(full); renderer.render(copy, cam); cam.layers.set(1); renderer.render(scene, cam);
+    water.draw(null);
+  }
 
-  // interaction: drag to spin, tap a card to open it
-  let spin = 0, vel = reduce ? 0 : 0.0022, drag = null, hover = null;
-  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-  function pick(e) {
-    const b = canvas.getBoundingClientRect(); ptr.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
-    ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(cards.map(c => c.userData.face))[0];
-    return hit ? cards.find(c => c.userData.face === hit.object) : null;
+  let last = 0, sum = 0, n = 0, calm = 0, raf = 0, skip = 0;
+  const chip = window.SHOW_FPS || /[?&]fps/.test(location.search) ? body.appendChild(Object.assign(document.createElement('div'), { className: 'fps', textContent: 'fps' })) : null;
+  function meter(d) {
+    sum += d; n++; if (sum < 1) return;
+    const fps = n / sum; sum = n = 0; if (chip) chip.textContent = Math.round(fps) + ' fps · ' + Math.round(q * 100) + ' %';
+    if (calm++ >= 2 && fps < 48 && q > .4) { q = Math.max(.4, q - (fps < 32 ? .25 : .12)); calm = 0; size(); }
   }
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, s: spin, moved: false, last: e.clientX, v: 0 }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => {
-    if (drag) { const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true; drag.v = (e.clientX - drag.last) * 0.006; drag.last = e.clientX; spin = drag.s + dx * 0.006; vel = 0; canvas.style.cursor = 'grabbing'; return; }
-    const c = pick(e); hover = c; canvas.style.cursor = c ? 'pointer' : 'grab';
+  // nothing is drawn while something else covers the scene (video, screenshot viewer, the 3D city)
+  const covered = () => body.classList.contains('intro-on') || document.querySelector('.lb,.slide.on .city-embed.live');
+  function loop(now) {
+    raf = requestAnimationFrame(loop); const d = (now - last) / 1000; last = now;
+    if (d > .5 || covered()) { sum = n = 0; return; }
+    meter(d); skip += d; const calmPage = !H.active() && Math.abs(page() - walk) < .01;
+    if (calmPage && skip < .03) return;               // reading pages: half the frames, to save battery
+    const dt = Math.min(skip, .06); skip = 0; update(dt, 1 - Math.exp(-dt * 5)); render();
+  }
+  const still = () => { update(0, 1); render(); };
+  function start() { cancelAnimationFrame(raf); last = performance.now(); sum = n = calm = 0; if (reduce) still(); else if (!document.hidden) raf = requestAnimationFrame(loop); }
+  document.addEventListener('visibilitychange', () => document.hidden ? cancelAnimationFrame(raf) : start());
+  if (reduce) deck.addEventListener('scroll', () => requestAnimationFrame(still), { passive: true });
+
+  // touch: drag to turn, tap a card to pick it, tap the glass for a splash
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(); ray.layers.enableAll();
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / W * 2 - 1; my = 1 - e.clientY / Hh * 2; } }, { passive: true });
+  stage.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; drag = { x: e.clientX, s: spin, l: e.clientX, lt: e.timeStamp, v: 0, m: 0 }; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return; const d = e.clientX - drag.x; if (Math.abs(d) > 7) drag.m = 1;
+    if (drag.m && !rings.selected) { const g = narrow ? .0085 : .005; spin = drag.s + d * g; drag.v = (e.clientX - drag.l) * g * 1000 / Math.max(1, e.timeStamp - drag.lt); drag.l = e.clientX; drag.lt = e.timeStamp; if (reduce) still(); }
   });
-  canvas.addEventListener('pointerup', e => {
-    if (!drag) return; const d = drag; drag = null; canvas.style.cursor = 'grab';
-    if (!d.moved) { const c = pick(e); if (c) { H.go(H.idx(c.userData.p.id)); return; } }
-    vel = reduce ? 0 : Math.max(-0.05, Math.min(0.05, d.v)) || 0.0022;
+  stage.addEventListener('pointerup', e => {
+    const d = drag; drag = null; if (!d) return; if (d.m) { vel = reduce ? 0 : Math.max(-4, Math.min(4, d.v)); return; }
+    if (!reduce) water.splash(e.clientX, Hh - e.clientY, 10);
+    v2.set(e.clientX / W * 2 - 1, 1 - e.clientY / Hh * 2); ray.setFromCamera(v2, cam);
+    const hit = ray.intersectObjects(rings.cards)[0]; choose(hit && hit.object !== rings.selected ? hit.object : null);
   });
-  canvas.addEventListener('pointerleave', () => { hover = null; });
+  stage.addEventListener('pointercancel', () => { drag = null; });
 
-  function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
-    const narrow = w / h < 0.9;
-    R = narrow ? 3.7 : 6.2; place(); core.scale.setScalar(narrow ? 0.62 : 1); ped.scale.setScalar(narrow ? 0.7 : 1);
-    camera.position.set(0, narrow ? 3.7 : 3.4, narrow ? 14.5 : 13); camera.lookAt(0, narrow ? 2.7 : 2.1, 0);
-    camera.updateProjectionMatrix();
+  function choose(c) {
+    rings.selected = c; pick.hidden = !c; body.classList.toggle('picked', !!c);
+    if (c) { const p = c.userData.p, u = S.ui[H.lang()]; $('pickName').textContent = p.name; $('pickTag').textContent = L(p.tagline); $('pickVal').textContent = value(p); $('pickLab').textContent = S.map[p.id][H.lang()]; $('pickOpen').textContent = u.openProject; $('pickOpen').href = '#' + p.id; $('pickClose').setAttribute('aria-label', u.close); }
+    if (reduce) still();
   }
-  new ResizeObserver(resize).observe(stage);
+  $('pickClose').onclick = () => choose(null); $('pickOpen').addEventListener('click', () => setTimeout(() => choose(null), 500));
+  addEventListener('keydown', e => { if (e.key === 'Escape') choose(null); });
 
-  const clock = new THREE.Clock(), tmp = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), big = new THREE.Vector3(1.12, 1.12, 1.12);
-  function tick() {
-    requestAnimationFrame(tick);
-    if (document.body.classList.contains('intro-on') || (!H.active() && clock.elapsedTime > 2)) { clock.getDelta(); return; } // pause while the intro video plays or another slide is shown
-    const t = clock.getElapsedTime();
-    if (!drag) { spin += vel; if (Math.abs(vel) > 0.0022) vel *= 0.97; else if (!reduce) vel = vel < 0 ? -0.0022 : 0.0022; }
-    ring.rotation.y = spin;
-    orb.rotation.y = t * 0.4; orb.position.y = Math.sin(t * 1.2) * 0.08;
-    shell.rotation.y = t * 0.3; shell.rotation.x = t * 0.15; torus.rotation.z = t * 0.5;
-    coreMat.emissiveIntensity = 0.9 + Math.sin(t * 2) * 0.3; coreLight.intensity = 26 + Math.sin(t * 2) * 8;
-    for (const c of cards) {
-      const u = c.userData;
-      c.position.y = 2.9 + (reduce ? 0 : Math.sin(t * 0.9 + u.phase) * 0.12);
-      c.getWorldPosition(tmp); c.lookAt(camera.position.x, tmp.y, camera.position.z);
-      c.scale.lerp(hover === c ? big : one, 0.15);
-      u.glow.material.opacity = (hover === c ? 0.5 : 0.22) + Math.sin(t * 3 + u.phase) * 0.06;
-      u.halo.scale.setScalar(1 + (Math.sin(t * 3 + u.phase) + 1) * 0.35);
-    }
-    const p = pGeo.attributes.position.array;
-    for (let i = 0; i < pN; i++) { const s = pSeed[i], a = s[1] + t * s[3] * (reduce ? 0 : 1); p[i * 3] = Math.cos(a) * s[0]; p[i * 3 + 1] = (s[2] + t * 0.15 * s[3] * 10) % 6; p[i * 3 + 2] = Math.sin(a) * s[0]; }
-    pGeo.attributes.position.needsUpdate = true;
-    renderer.render(scene, camera);
-  }
-
-  window.buildHome = build;
-  resize(); build(); tick();
+  window.buildHome = () => { links(); rings.label(); if (rings.selected) choose(rings.selected); if (reduce) still(); };
+  addEventListener('resize', () => { size(); if (reduce) still(); });
+  size();
+  Promise.all([document.fonts.load('600 40px Sora'), document.fonts.load('500 30px Inter')]).finally(() => {
+    window.buildHome(); walk = page(); for (let i = 0; i < 20; i++) water.step(.03); update(0, 1);
+    window.SCENE = { update, render, choose, rings, stop: () => cancelAnimationFrame(raf) }; if (!window.HOLD) start();
+  });
 })();

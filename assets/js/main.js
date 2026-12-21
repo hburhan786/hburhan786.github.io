@@ -146,7 +146,7 @@
   /* ---------- slides ---------- */
   function projectSlide(p, n) {
     const g = p.gains, gl = [['money', g.money], ['time', g.time], ['life', g.life]].filter(x => x[1]);
-    return `<section class="slide product" id="${p.id}" data-slide="${n}" style="--c:${p.color}" aria-label="${esc(p.name)}">
+    return `<section class="slide product" id="${p.id}" data-slide="${n}" aria-label="${esc(p.name)}">
       <div class="p-wrap">
         <div class="p-info">
           <p class="eyebrow rv">${svgI(S.map[p.id].icon)}${esc(L(p.eyebrow))}</p>
@@ -215,7 +215,7 @@
     $('#pager').innerHTML = slides.map((s, i) => {
       const p = S.projects[i - 1];
       const label = i === 0 ? T('home') : p ? p.name : 'Contact';
-      return `<button data-go="${i}" aria-label="${esc(label)}" style="--c:${p ? p.color : i === 0 ? '#eef2fb' : '#38bdf8'}"><span>${esc(label)}</span></button>`;
+      return `<button data-go="${i}" aria-label="${esc(label)}" ><span>${esc(label)}</span></button>`;
     }).join('');
     $$('#pager button').forEach(b => b.onclick = () => go(+b.dataset.go));
     if (window.buildHome) window.buildHome(); bind();
@@ -242,7 +242,7 @@
     $('#prev').disabled = i === 0; $('#next').disabled = i === slides.length - 1;
     document.body.classList.toggle('at-home', i === 0);
     const id = slides[i].id, h = i === 0 ? location.pathname + location.search : '#' + id;
-    history.replaceState(null, '', h);
+    try { history.replaceState(null, '', h); } catch (e) { /* preview frames refuse this */ }
     play(slides[i]);
   }
 
@@ -274,7 +274,6 @@
     if (s.classList.contains('map-slide')) {
       if (G) {
         gsap.from(s.querySelectorAll('.map-head > *'), { opacity: 0, y: 20, duration: .9, ease: 'expo.out', stagger: .08 });
-        gsap.from('#ringStage', { opacity: 0, scale: .96, duration: 1.4, ease: 'expo.out', delay: .1 });
       }
       return;
     }

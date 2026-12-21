@@ -1,4 +1,4 @@
-/* Intro: the promo video plays first on the home page, then fades into the ring.
+/* Promo video: opens from the "Voir la vidéo" button on the home page, then fades back into the rain.
    The whole file is downloaded before it starts, so it never stops to buffer, and
    nothing else on the page is painted while it plays (smooth on laptops). */
 (() => {
@@ -21,12 +21,12 @@
   }
   let open_ = false;
   async function open() {
-    open_ = true; box.classList.remove('out', 'ready'); body.classList.add('intro-on'); label();
+    open_ = true; box.classList.remove('out', 'ready'); body.classList.add('intro-on'); v.muted = false; label();
     document.getElementById('introSkip').focus({ preventScroll: true });
     try { await load(); } catch (e) { close(); return; }
     if (!open_) return;
     box.classList.add('ready'); v.currentTime = 0;
-    const p = v.play(); if (p && p.catch) p.catch(() => close());   // autoplay refused: go straight to the site
+    const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; label(); v.play().catch(close); });   // sound refused: play muted
   }
   function close() {
     open_ = false; if (!body.classList.contains('intro-on')) return;
@@ -39,8 +39,4 @@
   snd.onclick = () => { v.muted = !v.muted; label(); };
   addEventListener('keydown', e => { if (body.classList.contains('intro-on') && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); close(); } }, true);
   document.getElementById('replay').onclick = open;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const h0 = new URL((performance.getEntriesByType('navigation')[0] || {}).name || location.href).hash;
-  const home = !h0 || h0 === '#top';
-  if (home && !reduce) open();
 })();
