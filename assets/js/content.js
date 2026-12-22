@@ -5,7 +5,7 @@
 window.SITE = {
   ui: {
     fr: {
-      navCity: "La ville", profile: "Mon profil", back: "Retour aux projets",
+      navCity: "La ville", navBooks: "La bibliothèque", profile: "Mon profil", back: "Retour aux projets",
       mapKicker: "Burhanuddin HOZEFA · Agents IA",
       mapTitle: "9 projets. <b>Un seul système.</b>",
       mapHint: "Glissez pour tourner, touchez un projet ou la vitre",
@@ -37,7 +37,7 @@ window.SITE = {
       tourSoon: "La visite guidée arrive très bientôt."
     },
     en: {
-      navCity: "The city", profile: "My profile", back: "Back to projects",
+      navCity: "The city", navBooks: "Bookshelf", profile: "My profile", back: "Back to projects",
       mapKicker: "Burhanuddin HOZEFA · AI agents",
       mapTitle: "9 projects. <b>One system.</b>",
       mapHint: "Swipe to turn, tap a project or the glass",
@@ -109,10 +109,14 @@ window.SITE = {
     "dev-sensei": [
       { f: "city-day", w: 1280, h: 800, fr: "Dev Sensei City : un immeuble par entreprise", en: "Dev Sensei City: one building per company" },
       { f: "city-night", w: 1280, h: 800, fr: "La nuit, à l'heure de Paris", en: "At night, on Paris time" },
+      { f: "city-books", w: 1280, h: 800, fr: "Devant le siège : la bibliothèque géante de Claude", en: "In front of headquarters: Claude's giant bookshelf" },
       { f: "city-hq", w: 1280, h: 800, fr: "Le siège en vue éclatée : un étage par agent", en: "Headquarters, exploded: one floor per agent" },
       { f: "opt-lab", w: 1280, h: 800, fr: "Claude Optimisations Lab : chaque astuce qui fait aller Claude plus loin", en: "Claude Optimisations Lab: every trick that makes Claude go further" }
     ],
     "opt-lab": [
+      { f: "books", w: 1280, h: 800, fr: "La bibliothèque : chaque livre apprend un métier à Claude", en: "The bookshelf: each book teaches Claude one job" },
+      { f: "books-open", w: 1280, h: 800, fr: "Un livre ouvert : une petite scène 3D montre ce qu'il fait", en: "An open book: a small 3D scene shows what it does" },
+      { f: "books-loops", w: 1280, h: 800, fr: "Les boucles : chaque horloge est un travail que Claude répète seul", en: "The loops: each clock is a job Claude repeats on its own" },
       { f: "opt-lab", w: 1280, h: 800, fr: "Le tableau de bord : chaque optimisation, sa date et son effet", en: "The dashboard: every optimisation, its date and its effect" }
     ],
     "reel-brain": [
@@ -219,7 +223,7 @@ window.SITE = {
       tagline: { fr: "Le labo qui fait aller Claude plus loin : chaque astuce testée, mesurée, puis gardée ou rejetée.", en: "The lab that makes Claude go further: every trick tested, measured, then kept or dropped." },
       specs: [
         { v: "20", fr: "optimisations en service", en: "optimisations live" },
-        { v: "13", fr: "outils testés, 3 gardés", en: "tools tested, 3 kept" },
+        { v: "96", fr: "skills et outils rangés par métier", en: "skills and tools, shelved by job" },
         { v: "0 €", fr: "modèles de secours gratuits (Gemini)", en: "free fallback models (Gemini)" }
       ],
       problem: { fr: "Un abonnement Claude a une limite par semaine. Sans méthode, on la brûle en longues conversations et en outils à la mode qui n'apportent rien.", en: "A Claude plan has a weekly limit. Without a method you burn it on long chats and trendy tools that add nothing." },
@@ -234,6 +238,10 @@ window.SITE = {
       },
       status: { fr: "En service depuis le 12 décembre 2026 : un tableau de bord vivant, mis à jour à chaque décision.", en: "Live since 12 December 2026: a live dashboard, updated with every decision." },
       stack: ["Claude Code", "OmniRoute", "Gemini (gratuit)", "Hooks", "Artifacts database"],
+      inside: [
+        { n: { fr: "La bibliothèque", en: "The bookshelf" }, fr: "Un livre par skill : le meilleur est de face, les plans B attendent leur tour.", en: "One book per skill: the best one faces you, the backups wait their turn.", href: "bibliotheque/", hrefEn: "bibliotheque/en.html", go: { fr: "Ouvrir la bibliothèque →", en: "Open the bookshelf →" } },
+        { n: { fr: "Les boucles", en: "The loops" }, fr: "Chaque horloge est un travail que Claude répète seul, avec son nom et son heure.", en: "Each clock is a job Claude repeats on its own, with its name and time.", href: "bibliotheque/#s-loops", hrefEn: "bibliotheque/en.html#s-loops", go: { fr: "Voir les horloges →", en: "See the clocks →" } }
+      ],
       repro: {
         fr: ["Tenir une liste : chaque astuce avec sa date, son effet et son statut", "Écrire un CLAUDE.md dans chaque projet", "Couper les longues conversations par un résumé de passage", "Installer OmniRoute pour des modèles gratuits sur les tâches simples", "Tester chaque nouvel outil avant de le garder"],
         en: ["Keep a list: each trick with its date, effect and status", "Write a CLAUDE.md in every project", "Cut long chats with a handover summary", "Install OmniRoute for free models on simple jobs", "Test every new tool before keeping it"]

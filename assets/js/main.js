@@ -160,7 +160,7 @@
         <div class="p-visual rv" data-v="${p.visual}" style="--d:.1">${V[p.visual](p)}</div>
       </div>
       ${S.shots[p.id] ? `<div class="gallery rv" style="--d:.28"><div class="g-head"><h3>${T('shots')}</h3><small>${T('shotsHint')}</small></div><div class="g-row">${S.shots[p.id].map((g, i) => `<button class="shot" data-g="${p.id}" data-i="${i}"><span class="chrome"><i></i><i></i><i></i></span><picture><source srcset="assets/shots/${g.f}.webp" type="image/webp"><img src="assets/shots/${g.f}.jpg" alt="${esc(L(g))}" width="${g.w}" height="${g.h}" loading="lazy"></picture><span class="cap">${esc(L(g))}</span></button>`).join('')}</div></div>` : ''}
-      ${p.inside ? `<div class="inside">${p.inside.map((x, i) => `<div class="rv" style="--d:${.3 + i * .06}"><b>${esc(x.n)}</b><span>${esc(x[lang])}</span>${x.tour ? `<br><a href="city/">${lang === 'fr' ? 'Visiter la ville →' : 'Tour the city →'}</a>` : ''}</div>`).join('')}</div>` : ''}
+      ${p.inside ? `<div class="inside">${p.inside.map((x, i) => `<div class="rv" style="--d:${.3 + i * .06}"><b>${esc(L(x.n))}</b><span>${esc(x[lang])}</span>${x.tour ? `<br><a href="city/">${lang === 'fr' ? 'Visiter la ville →' : 'Tour the city →'}</a>` : ''}${x.href ? `<br><a href="${lang === 'en' && x.hrefEn ? x.hrefEn : x.href}">${esc(L(x.go))}</a>` : ''}</div>`).join('')}</div>` : ''}
       <div class="p-sheet rv" style="--d:.35"><button aria-expanded="false"><span>${T('more')}</span><i>+</i></button>
         <div class="p-body"><div><div class="grid2">
           <div class="blk"><h4>${T('problem')}</h4><p>${esc(L(p.problem))}</p></div>
