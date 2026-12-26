@@ -30,7 +30,7 @@
       </div></div><span class="badge-demo">${lang === 'fr' ? 'Indice 100 = coût réel ; commande : démo' : 'Index 100 = real cost; order: demo'}</span>`,
     devsensei: p => `<div class="tower-wrap">
       <div class="tower-img city-embed" id="cityEmbed"><img src="assets/img/city.jpg" alt="${lang === 'fr' ? 'Dev Sensei City : le siège en vue éclatée, un étage par agent' : 'Dev Sensei City: headquarters in exploded view, one floor per agent'}" loading="lazy" width="1280" height="800"><button class="enter-city">${svgI('tower')}<span>${lang === 'fr' ? 'Entrer dans la ville en 3D' : 'Enter the 3D city'}</span></button><a class="full-city" href="city/">${lang === 'fr' ? 'Plein écran ↗' : 'Full screen ↗'}</a></div>
-      <div class="stack3d" aria-hidden="true">${S.how.map((h, i) => `<div class="fl" style="--i:${i};--fc:${h.c}">${h.n}</div>`).join('')}<div class="fl" style="--i:6;--fc:#38bdf8">Malik · CEO</div></div>
+      <div class="stack3d" aria-hidden="true">${S.how.map((h, i) => `<div class="fl" style="--i:${i};--fc:${h.c}">${h.n}</div>`).join('')}<div class="fl" style="--i:${S.how.length};--fc:#38bdf8">Malik · CEO</div></div>
     </div>`,
     teams: p => `<div class="ba" id="ba">
       <div class="before"><span class="lab">${lang === 'fr' ? 'Avant' : 'Before'}</span><div class="noise">${[92, 70, 84, 55, 96, 63, 78, 88, 50, 74].map(w => `<span style="--w:${w}"></span>`).join('')}</div><div class="big">5 h</div></div>

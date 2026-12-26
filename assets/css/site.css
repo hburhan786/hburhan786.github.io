@@ -326,6 +326,7 @@ div:has(>.belts){width:min(560px,100%);padding-top:30px}
 .prof h1 b{font-weight:800;color:inherit}
 .prof .chain{grid-template-columns:repeat(3,1fr);margin-top:22px;row-gap:24px}
 .prof .chain::before{display:none}
+.prof .chain li:last-child:nth-child(3n+1){grid-column:2}
 .prof h3{font-size:20px;margin-top:44px}
 @media(max-width:860px){.profile-page .prof{grid-template-columns:1fr;gap:30px;padding-top:96px}.prof-photos{max-width:300px}}
 .city-embed{position:relative;aspect-ratio:16/10}

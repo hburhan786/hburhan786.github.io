@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Des boucles dans des boucles · Burhanuddin HOZEFA</title>
+<meta name="description" content="Comment mes projets IA se construisent : une carte à explorer, boucle après boucle.">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="../assets/img/favicon.svg">
+<style>
+@font-face{font-family:Fredoka;src:url(../assets/fonts/fredoka.woff2) format("woff2");font-display:swap;font-weight:300 700}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#0b322d;color:#fff8e8;font:400 17px/1.4 Fredoka,"Trebuchet MS",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#bar{display:flex;justify-content:space-between;background:#08241f;padding:0 max(16px,3vw)}
+#bar a{color:#f6c445;font-weight:600;line-height:46px;text-decoration:none;padding:0 4px}
+#bar a:focus-visible{outline:3px solid #f6c445}
+#stage{position:relative;overflow:hidden;touch-action:none;cursor:grab}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tags>*{position:absolute;left:0;top:0;font:600 14px/1.1 Fredoka,"Trebuchet MS",sans-serif;text-align:center;border:0;will-change:transform}
+#tags button{background:none;color:inherit;width:max-content;max-width:104px;min-height:44px;min-width:44px;padding:4px;cursor:pointer}
+#tags button.big{font-size:20px;max-width:180px}
+#tags button.dark{color:#17302b}
+#tags button.sign::before{content:'';position:absolute;inset:8px 0;z-index:-1;background:#fff8e8;border-radius:6px;box-shadow:0 3px 0 #0005}
+#tags button.sign{color:#17302b;padding:14px 7px;isolation:isolate;max-width:none;white-space:nowrap}
+#tags span{background:#fff8e8;color:#17302b;border-radius:6px;padding:6px 8px;width:max-content;max-width:104px;pointer-events:none;box-shadow:0 3px 0 #0005}
+#tags span.mid{background:none;box-shadow:none;font-size:19px;max-width:190px;line-height:1.25}
+footer{background:#fff8e8;color:#17302b;padding:14px max(16px,calc(50vw - 340px)) 16px;display:grid;gap:8px}
+h1{font-size:28px;line-height:1.05;font-weight:700;margin:0}
+p{margin:0;min-height:2.8em}@media(max-width:560px){p{min-height:4.2em}}
+#row{display:flex;gap:10px}
+#row button{flex:1;min-height:50px;border:0;border-radius:8px;font:600 17px Fredoka,"Trebuchet MS",sans-serif;background:#1d6655;color:#fff8e8;cursor:pointer}
+#row button+button{background:#c93320;color:#fff}
+#row button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid #f6c445;outline-offset:2px}
+</style></head><body>
+<nav id="bar"><a href="../">← Portfolio</a><a href="en.html" lang="en">English</a></nav>
+<div id="stage"><canvas id="cv" aria-hidden="true"></canvas><div id="tags"></div></div>
+<footer><h1 id="name">Des boucles dans des boucles</h1><p id="text" aria-live="polite">Chaque projet est une petite boucle dans une plus grande.</p>
+<div id="row"><button id="out">Plus grand</button><button id="in">Plus petit</button></div></footer>
+<script src="../vendor/gsap.min.js"></script>
+<script>{
+// Snapshot: 26 December 2026. Built by build_public.py
+const root={"name":"Et ainsi de suite","text":"Ça ne finit jamais. Autour de chaque boucle, il y en a une plus grande.","stops":[],"fill":"#12483f","on":1,"kids":[{"name":"Comment parler de parler","text":"J’apprends aussi à écrire de meilleures règles. Cette boucle contient la précédente.","stops":["J’utilise la règle","Je vois si elle aide","Je la corrige"],"fill":"#175649","on":1,"kids":[{"name":"Comment je parle à Malik","text":"Je regarde ce qui a marché, et j’écris une meilleure règle.","stops":["Je parle","Je vois ce qui marche","Meilleure règle"],"fill":"#1d6655","on":1,"kids":[{"name":"Je parle à Malik","text":"Malik est mon agent principal. Je dis ce qu’il me faut, et les projets prennent vie. Touchez-en un.","fill":"#24775f","on":1,"kids":[{"name":"Quant","text":"Une appli pour apprendre la finance en partant de zéro. Étape actuelle : les exigences.","fill":"#f6c445","on":1,"at":1,"kids":[{"name":"Besoin","text":"Je dis ce dont j’ai besoin, en quelques mots.","stops":["Je le dis","Malik écoute"],"fill":"#d9a92f","on":false,"now":false,"kids":[]},{"name":"Exigences","text":"On en est là. Des exigences claires et des questions. 7 tours au maximum, puis je signe.","stops":["Malik écrit","Malik demande","Je réponds"],"fill":"#fff8e8","on":true,"now":true,"kids":[{"name":"Une question","text":"L'agent continue de travailler et ne demande que ce qui lui manque. 5 allers-retours au maximum.","stops":["Il demande","Je réponds","Il continue"],"fill":"#8fd0b0","on":1}]},{"name":"Son espace","text":"Le projet reçoit son propre espace de travail.","stops":["Un fichier","Un nouveau lieu","Le travail arrive"],"fill":"#d9a92f","on":false,"now":false,"kids":[]},{"name":"Architecture","text":"À quoi ça sert et ce que ça fait, avant le dessin.","stops":["Atlas dessine","Rex met à l’épreuve","Je relis"],"fill":"#d9a92f","on":false,"now":false,"kids":[]},{"name":"Design","text":"On voit enfin à quoi ça ressemble. 5 tours au maximum.","stops":["David montre","Je relis","David corrige"],"fill":"#d9a92f","on":false,"now":false,"kids":[{"name":"Une question","text":"L'agent continue de travailler et ne demande que ce qui lui manque. 5 allers-retours au maximum.","stops":["Il demande","Je réponds","Il continue"],"fill":"#8fd0b0","on":1}]},{"name":"Construire","text":"Construit par petits morceaux, puis testé.","stops":["Forge construit","Serenity teste","J’essaie"],"fill":"#d9a92f","on":false,"now":false,"kids":[]}]},{"name":"Find Travail","text":"Cherche des offres chaque jour, même quand je dors.","fill":"#8fd0b0","on":1,"kids":[{"name":"Le Pêcheur","text":"Attrape les nouvelles offres. ","mid":"Chaque jour, 5:30 et 13:30","fill":"#fff8e8","on":true,"dim":false},{"name":"Le Facteur","text":"Dépose les meilleures offres. ","mid":"Chaque jour, 14:47","fill":"#fff8e8","on":true,"dim":false},{"name":"Le Lève-tôt","text":"Notait les offres avant le petit-déjeuner. En sommeil.","mid":"Chaque jour, 7:13","fill":"#47695f","on":false,"dim":true}]},{"name":"Bourse","text":"Sept agents d’analyse, en sommeil pour le moment.","fill":"#47695f","dim":1,"kids":[{"name":"La Cloche","text":"Prépare la journée de bourse. En sommeil.","mid":"En semaine, 13:47","fill":"#47695f","on":false,"dim":true},{"name":"Le Copilote","text":"Corrige le plan chaque heure. En sommeil.","mid":"En semaine, 14:33 à 21:33","fill":"#47695f","on":false,"dim":true},{"name":"Le Crieur","text":"Crie les nouvelles du marché. En sommeil.","mid":"Chaque heure, 9:20 à 21:20","fill":"#47695f","on":false,"dim":true},{"name":"L’Étiquette","text":"Met tous les prix à jour. En sommeil.","mid":"En semaine, 9:07 à 21:07","fill":"#47695f","on":false,"dim":true},{"name":"Le Détective","text":"Enquête sur les entreprises. En sommeil.","mid":"Du lundi au samedi, 7:43","fill":"#47695f","on":false,"dim":true},{"name":"L’Arbitre","text":"Vérifie si nous avions raison. En sommeil.","mid":"En semaine, 22:43","fill":"#47695f","on":false,"dim":true},{"name":"Le Coach","text":"Fait le bilan de la semaine. En sommeil.","mid":"Le dimanche, 18:13","fill":"#47695f","on":false,"dim":true}]},{"name":"Reel Brain","text":"Garde les vidéos utiles, prêtes à servir.","fill":"#8fd0b0","on":1,"kids":[{"name":"Le Projectionniste","text":"Projette les vidéos sauvegardées. ","mid":"Chaque jour, 19:47","fill":"#fff8e8","on":true,"dim":false}]},{"name":"Portfolio","text":"Le site que vous visitez.","fill":"#8fd0b0","on":1,"kids":[{"name":"La Bande-annonce","text":"Ajoute les nouveaux projets à la vidéo. ","mid":"Le 5 du mois, 10:27","fill":"#fff8e8","on":true,"dim":false},{"name":"L’Étalagiste","text":"Met le site à jour. Démarre bientôt.","mid":"Le samedi, 5:26","fill":"#cfe3cf","on":false,"dim":false}]},{"name":"Academy","text":"Mon école : 45 missions pour apprendre l’IA.","fill":"#8fd0b0","on":1,"kids":[{"name":"Le Gardien de l’école","text":"Garde les cours à jour. ","mid":"Le mardi, 5:19","fill":"#fff8e8","on":true,"dim":false}]},{"name":"Dev Sensei","text":"L’équipe d’agents derrière tout le reste.","fill":"#8fd0b0","on":1,"kids":[{"name":"Le Chasseur","text":"Déniche de nouveaux outils. ","mid":"Le lundi, 8:47","fill":"#fff8e8","on":true,"dim":false},{"name":"Le Bibliothé-caire","text":"Range la semaine. ","mid":"Le vendredi, 21:13","fill":"#fff8e8","on":true,"dim":false},{"name":"La Dégustation","text":"Goûte chaque nouvel outil, puis je choisis. ","mid":"À chaque nouvelle astuce","fill":"#fff8e8","on":true,"dim":false},{"name":"L’Inspecteur","text":"Vérifie que chaque boucle a tourné. Démarre bientôt.","mid":"Le jeudi, 5:34","fill":"#cfe3cf","on":false,"dim":false}]}],"big":1}],"shell":1}],"shell":1}],"shell":1}
+let talk=root;while(!talk.big)talk=talk.kids[0]
+const projects=talk.kids
+
+// ---------- Where everything sits ----------
+const all=[]
+;(function place(n,x,y,r,d,up){
+ Object.assign(n,{x,y,r,d,up,kids:n.kids||[],stops:n.stops||[],ph:all.length*2.4,v:.22+Math.min(d,7)*.05});all.push(n)
+ const k=n.kids.length
+ n.kids.forEach((c,i)=>{
+  if(k===1)return place(c,x,y,r*(n.shell?.7:.52),d+1,n)
+  const a=-Math.PI/2+i*2*Math.PI/k,R=k<4?.5:k<7?.61:.68,cr=k<4?.36:Math.min(.29,Math.sin(Math.PI/k)*R*.9)
+  c.a=a;place(c,x+Math.cos(a)*R*r,y+Math.sin(a)*R*r,cr*r,d+1,n)})
+})(root,0,0,1,0,null)
+
+// ---------- Camera: c.w = world radius that fits the screen ----------
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),stage=document.getElementById('stage'),tags=document.getElementById('tags')
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+const FIT=1.24,cam={x:talk.x,y:talk.y,w:talk.r*FIT}
+let W=0,H=0,S=1,focus=null,labels=[],tw=null,T=0
+const min=all.reduce((m,n)=>Math.min(m,n.r),1)*1.1
+function size(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(()=>{size();draw()}).observe(stage)
+const px=n=>[(n.x-cam.x)*S+W/2,(n.y-cam.y)*S+H/2,n.r*S]
+function go(n,t){
+ if(tw)tw.kill()
+ const a={...cam},b={x:n.x,y:n.y,w:n.r*FIT},p={t:0},s=Math.abs(Math.log(b.w/a.w))
+ const set=()=>{const w=a.w*Math.pow(b.w/a.w,p.t),u=Math.abs(b.w-a.w)<a.w*.02?p.t:(w-a.w)/(b.w-a.w);cam.w=w;cam.x=a.x+(b.x-a.x)*u;cam.y=a.y+(b.y-a.y)*u}
+ if(still){p.t=1;set();return draw()}
+ tw=gsap.to(p,{t:1,duration:t||Math.min(1.6,.55+s*.45),ease:'power2.inOut',onUpdate:set})}
+function pick(){let n=root,ok=1
+ while(ok){ok=0;for(const c of n.kids){if(Math.hypot(c.x-cam.x,c.y-cam.y)<c.r&&c.r*FIT>cam.w*.72){n=c;ok=1;break}}}
+ return n}
+
+// ---------- Drawing: felt rugs, wooden tracks, little trains ----------
+function arc(x,y,r,a=0,b=7){g.beginPath();g.arc(x,y,r,a,b)}
+function drawNode(n){
+ const[x,y,r]=px(n)
+ if(r<3||x+r<-20||x-r>W+20||y+r<-20||y-r>H+20)return
+ const t=Math.min(r*.06,26)
+ arc(x,y+t*.35,r+t*.5);g.fillStyle='#0003';g.fill()
+ arc(x,y,r);g.fillStyle=n.fill;g.fill()
+ // wood
+ g.lineWidth=t;g.strokeStyle=n.dim?'#8b8468':'#dfae6c';arc(x,y,r);g.stroke()
+ if(r>26){
+  g.lineWidth=Math.max(1,t*.12);g.strokeStyle=n.dim?'#5f5a47':'#9a6a34'
+  arc(x,y,r-t*.24);g.stroke();arc(x,y,r+t*.24);g.stroke()
+  if(r>50){g.beginPath();for(let i=0;i<12;i++){const a=i*Math.PI/6+.26,c=Math.cos(a),s=Math.sin(a);g.moveTo(x+c*(r-t*.5),y+s*(r-t*.5));g.lineTo(x+c*(r+t*.5),y+s*(r+t*.5))}g.stroke()}
+ }
+ if(n.now){g.lineWidth=Math.max(2,r*.035);g.strokeStyle='#c93320';arc(x,y,r-t*1.1);g.stroke()}
+ for(const c of n.kids)drawNode(c)
+ if(r>14)train(n,x,y,r,t)
+}
+function train(n,x,y,r,t){
+ let a=n.at!=null?n.kids[n.at].a+Math.sin(T*1.3)*.05:n.on?n.ph+T*n.v:n.ph
+ const len=Math.min(r*.17,46),wid=t*1.05,da=len*1.12/r
+ for(let i=2;i>=0;i--){
+  const b=a-i*da;g.save();g.translate(x+Math.cos(b)*r,y+Math.sin(b)*r);g.rotate(b+Math.PI/2)
+  if(!i&&n.on&&r>40){const l=g.createLinearGradient(len*.4,0,len*2,0);l.addColorStop(0,'#fff3b0cc');l.addColorStop(1,'#fff3b000');g.fillStyle=l;g.beginPath();g.moveTo(len*.4,-wid*.2);g.lineTo(len*2,-wid*.9);g.lineTo(len*2,wid*.9);g.lineTo(len*.4,wid*.2);g.fill()}
+  g.fillStyle='#0004';g.beginPath();g.roundRect(-len/2,-wid/2+wid*.18,len,wid,wid*.3);g.fill()
+  g.fillStyle=n.dim?'#7d8f88':i?(i===1?'#2f6fb0':'#f2efe2'):'#e0432f';g.beginPath();g.roundRect(-len/2,-wid/2,len,wid,wid*.3);g.fill()
+  if(r>60){g.fillStyle=n.dim?'#5c6b65':i?'#0002':'#8f2114';g.beginPath();i?g.roundRect(-len*.3,-wid*.25,len*.6,wid*.5,wid*.12):g.roundRect(-len*.42,-wid*.34,len*.34,wid*.68,wid*.12);g.fill()
+   if(!i){g.fillStyle=n.dim?'#5c6b65':'#f6c445';arc(len*.22,0,wid*.2);g.fill()}}
+  g.restore()}
+}
+function draw(){
+ if(!W)return
+ S=Math.min(W,H)/2/cam.w
+ g.fillStyle='#0b322d';g.fillRect(0,0,W,H)
+ // loops around the biggest loop, for ever
+ for(let i=5;i>0;i--){const r=S*Math.pow(1/.7,i),x=W/2-cam.x*S,y=H/2-cam.y*S;if(r<Math.max(W,H)*1.5){g.lineWidth=Math.min(r*.05,24);g.strokeStyle='rgba(223,174,108,'+(.55-i*.09)+')';arc(x,y,r);g.stroke()}}
+ drawNode(root)
+ const f=pick();if(f!==focus)show(f)
+ for(const l of labels){const X=(l.x-cam.x)*S+W/2,Y=(l.y-cam.y)*S+H/2,k=focus.r*FIT/cam.w
+  l.el.style.transform=`translate(${X}px,${Y}px) translate(-50%,-50%)`;l.el.style.opacity=Math.max(0,Math.min(1,(k-.6)*4))}
+}
+// ---------- Words ----------
+const plain=s=>s.replace(/-(?=caire)/,'')
+function show(n){
+ focus=n;tags.textContent='';labels=[]
+ const add=(tag,txt,x,y,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;tags.append(e);labels.push({el:e,x,y});return e}
+ n.kids.forEach(c=>{const e=add('button',plain(c.name),c.x,c.y+(c.kids.length&&n.d<4?c.r*.94*(c.a==null?1:Math.sin(c.a)):0),c.kids.length&&n.d<4?'sign':(n.kids.length===1?'big ':'')+(c.dim?'':'dark'));e.onclick=()=>go(c)})
+ n.stops.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n.stops.length,k=.98;add('span',s,n.x+Math.cos(a)*n.r*k,n.y+Math.sin(a)*n.r*k)})
+ if(n.mid)add('span',n.mid,n.x,n.y,'mid').style.color=n.dim?'#fff8e8':'#17302b'
+ document.getElementById('name').textContent=plain(n.name)
+ document.getElementById('text').textContent=n.text
+ out.disabled=!n.up;inn.disabled=!n.kids.length}
+const out=document.getElementById('out'),inn=document.getElementById('in')
+out.onclick=()=>focus.up&&go(focus.up)
+inn.onclick=()=>{const k=focus.kids;if(k.length)go(k.find(c=>c.now)||k[0])}
+
+// ---------- Fingers and mouse ----------
+const P=new Map();let moved=0,gap=0
+const at=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function zoom(f,x,y){const w=Math.max(min,Math.min(2.6,cam.w*f)),k=w/cam.w;cam.x+=(x-W/2)/S*(1-k);cam.y+=(y-H/2)/S*(1-k);cam.w=w;S/=k}
+stage.addEventListener('pointerdown',e=>{if(tw)tw.kill();if(!P.size)moved=0;P.set(e.pointerId,at(e));gap=0})
+addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return
+ const o=P.get(e.pointerId),p=at(e);P.set(e.pointerId,p);moved+=Math.hypot(p[0]-o[0],p[1]-o[1])
+ if(P.size===1){cam.x-=(p[0]-o[0])/S;cam.y-=(p[1]-o[1])/S}
+ else{const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(gap/d,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=d;moved=99}
+ const m=Math.hypot(cam.x,cam.y);if(m>1){cam.x/=m;cam.y/=m}
+ if(still)draw()})
+const up=e=>{if(!P.has(e.pointerId))return;const one=P.size===1;P.delete(e.pointerId);gap=0
+ if(e.type==='pointerup'&&one&&moved<8&&!e.target.closest('button')){const[x,y]=at(e),wx=(x-W/2)/S+cam.x,wy=(y-H/2)/S+cam.y
+  const hit=focus.kids.find(c=>Math.hypot(c.x-wx,c.y-wy)<c.r*1.08)
+  if(hit)go(hit);else if(Math.hypot(focus.x-wx,focus.y-wy)>focus.r&&focus.up)go(focus.up)}
+ else if(one&&moved>=8)go(focus,.5)}
+addEventListener('pointerup',up);addEventListener('pointercancel',up)
+tags.addEventListener('click',e=>{if(moved>=8){e.stopPropagation();e.preventDefault()}},true)
+stage.addEventListener('wheel',e=>{e.preventDefault();if(tw)tw.kill();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0035),...at(e));if(still)draw()},{passive:false})
+addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='-')out.click();if(e.key==='+'||e.key==='=')inn.click()})
+
+// ---------- Start: from the smallest loop out to the biggest, then settle ----------
+size()
+if(still)draw()
+else{
+ const deep=projects[0].kids[1].kids[0]
+ Object.assign(cam,{x:deep.x,y:deep.y,w:deep.r*FIT});draw()
+ const id=setTimeout(()=>{go(root,5.5);tw.eventCallback('onComplete',()=>go(talk,1.6))},900)
+ for(const ev of['pointerdown','wheel','keydown'])addEventListener(ev,()=>clearTimeout(id),{once:true,capture:true})
+ gsap.ticker.add(()=>{T=performance.now()/1000;draw()})
+}
+window.__map={go,all,cam,draw}
+}</script></body></html>
