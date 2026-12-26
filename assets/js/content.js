@@ -81,6 +81,7 @@ window.SITE = {
     { n: "Nova", c: "#a78bfa", fr: "L'idée, poussée au maximum", en: "The idea, pushed to the max" },
     { n: "Rex", c: "#f87171", fr: "Le test de réalité : coût, légal, RGPD", en: "Reality check: cost, legal, GDPR" },
     { n: "Atlas", c: "#60a5fa", fr: "Le plan, vérifié point par point", en: "The plan, checked line by line" },
+    { n: "David", c: "#e58fb0", fr: "Le design, clair même pour un enfant", en: "The design, clear even to a child" },
     { n: "Forge", c: "#fbbf24", fr: "La construction, plan d'abord", en: "The build, plan first" },
     { n: "Serenity", c: "#34d399", fr: "Les tests de bout en bout", en: "End-to-end tests" },
     { n: "Plato", c: "#e5e7eb", fr: "La mémoire de tout ce qui a été fait", en: "Memory of everything done" }
@@ -90,7 +91,7 @@ window.SITE = {
   map: {
     "find-travail": { icon: "brief", v: "11", fr: "agents", en: "agents" },
     "anti-gaspi": { icon: "leaf", v: "−73 %", en_v: "−73%", fr: "gaspillage · backtest", en: "waste · backtest" },
-    "dev-sensei": { icon: "tower", v: "7", fr: "agents au siège", en: "HQ agents" },
+    "dev-sensei": { icon: "tower", v: "8", fr: "agents au siège", en: "HQ agents" },
     "opt-lab": { icon: "bolt", v: "20", fr: "optimisations", en: "optimisations" },
     "reel-brain": { icon: "play", v: "20", fr: "images / reel", en: "frames / reel" },
     "teams-digest": { icon: "chat", v: "−60 %", en_v: "−60%", fr: "temps de lecture", en: "reading time" },
@@ -107,6 +108,7 @@ window.SITE = {
       { f: "ft-list", w: 1160, h: 420, fr: "La liste du jour, classée (offres de démonstration)", en: "Today's ranked list (demo offers)" }
     ],
     "dev-sensei": [
+      { f: "loops-map", w: 1280, h: 800, fr: "Des boucles dans des boucles : tous mes projets sur une seule carte", en: "Loops in loops: all my projects on one map" },
       { f: "city-day", w: 1280, h: 800, fr: "Dev Sensei City : un immeuble par entreprise", en: "Dev Sensei City: one building per company" },
       { f: "city-night", w: 1280, h: 800, fr: "La nuit, à l'heure de Paris", en: "At night, on Paris time" },
       { f: "city-books", w: 1280, h: 800, fr: "Devant le siège : la bibliothèque géante de Claude", en: "In front of headquarters: Claude's giant bookshelf" },
@@ -186,16 +188,16 @@ window.SITE = {
     {
       id: "dev-sensei", name: "Dev Sensei", color: "#a78bfa", visual: "devsensei",
       eyebrow: { fr: "Système multi-agents · Ma méthode", en: "Multi-agent system · My method" },
-      tagline: { fr: "Ma propre entreprise d'IA : sept employés agents qui transforment une idée en produit qui marche.", en: "My own AI company: seven agent employees that turn an idea into a working product." },
+      tagline: { fr: "Ma propre entreprise d'IA : huit employés agents qui transforment une idée en produit qui marche.", en: "My own AI company: eight agent employees that turn an idea into a working product." },
       specs: [
-        { v: "7", fr: "agents au siège", en: "agents at headquarters" },
+        { v: "8", fr: "agents au siège", en: "agents at headquarters" },
         { v: "3D", fr: "ville vivante de mes entreprises", en: "live city of my companies" },
         { v: "1", fr: "mémoire partagée par tous", en: "memory shared by all" }
       ],
       problem: { fr: "Seul avec une IA, les idées se perdent, les plans sautent des étapes et chaque conversation repart de zéro.", en: "Alone with an AI, ideas get lost, plans skip steps and every chat starts from zero." },
       does: {
-        fr: ["Malik (PDG) reçoit chaque demande et la confie au bon agent", "Nova imagine, Rex challenge (coût, légal, RGPD), Atlas planifie", "Forge construit après un plan validé, Serenity teste, Plato archive", "Chaque projet qui grandit devient une filiale, visible dans une ville 3D où les robots s'allument quand ils travaillent"],
-        en: ["Malik (CEO) takes every request and hands it to the right agent", "Nova imagines, Rex challenges (cost, legal, GDPR), Atlas plans", "Forge builds after an approved plan, Serenity tests, Plato archives", "Each project that grows becomes a branch company, shown in a 3D city where robots light up when they work"]
+        fr: ["Malik (PDG) reçoit chaque demande et la confie au bon agent", "Nova imagine, Rex challenge (coût, légal, RGPD), Atlas planifie, David dessine", "Forge construit après un plan validé, Serenity teste, Plato archive", "Chaque projet qui grandit devient une filiale, visible dans une ville 3D où les robots s'allument quand ils travaillent"],
+        en: ["Malik (CEO) takes every request and hands it to the right agent", "Nova imagines, Rex challenges (cost, legal, GDPR), Atlas plans, David designs", "Forge builds after an approved plan, Serenity tests, Plato archives", "Each project that grows becomes a branch company, shown in a 3D city where robots light up when they work"]
       },
       gains: {
         money: { fr: "0 € de plus : abonnement Claude et GitHub gratuit.", en: "€0 extra: Claude plan and free GitHub." },
@@ -206,6 +208,7 @@ window.SITE = {
       stack: ["Claude Skills", "Claude Code subagents", "GitHub", "three.js", "Artifacts database"],
       repo: "https://github.com/hburhan786/EntAI",
       inside: [
+        { n: { fr: "Des boucles dans des boucles", en: "Loops in loops" }, fr: "Une carte à explorer : chaque projet est un petit train dans une boucle plus grande.", en: "A map to explore: each project is a small train inside a bigger loop.", href: "boucles/", hrefEn: "boucles/en.html", go: { fr: "Explorer les boucles →", en: "Explore the loops →" } },
         { n: "Dev Sensei City", fr: "Une ville 3D où chaque entreprise est un immeuble et chaque agent un robot qui s'allume quand il travaille.", en: "A 3D city where each company is a building and each agent a robot that lights up when it works.", tour: true },
         { n: "Claude Optimisations Lab", fr: "Le labo qui rend Claude plus efficace : mémoire, modèles, outils testés et gardés ou rejetés.", en: "The lab that makes Claude more efficient: memory, models, tools tested and kept or dropped." },
         { n: "Journal + mémoire", fr: "Un journal partagé et une archive : chaque conversation sait ce que les autres ont fait.", en: "A shared journal and archive: every chat knows what the others did." },
