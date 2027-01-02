@@ -91,7 +91,7 @@ window.SITE = {
   map: {
     "find-travail": { icon: "brief", v: "11", fr: "agents", en: "agents" },
     "anti-gaspi": { icon: "leaf", v: "−73 %", en_v: "−73%", fr: "gaspillage · backtest", en: "waste · backtest" },
-    "dev-sensei": { icon: "tower", v: "8", fr: "agents au siège", en: "HQ agents" },
+    "dev-sensei": { icon: "tower", v: "9", fr: "agents au siège", en: "HQ agents" },
     "opt-lab": { icon: "bolt", v: "20", fr: "optimisations", en: "optimisations" },
     "reel-brain": { icon: "play", v: "20", fr: "images / reel", en: "frames / reel" },
     "teams-digest": { icon: "chat", v: "−60 %", en_v: "−60%", fr: "temps de lecture", en: "reading time" },
@@ -165,7 +165,7 @@ window.SITE = {
       specs: [
         { v: "−73 %", en_v: "−73%", fr: "de coût du gaspillage sur une branche pilote (backtest)", en: "waste cost at a pilot branch (backtest)" },
         { v: "12", fr: "branches en Île-de-France", en: "branches in Île-de-France" },
-        { v: "✓", fr: "prototype accepté par le client", en: "prototype accepted by the client" }
+        { v: "✓", fr: "accepté par le client, en service", en: "accepted by the client, in use" }
       ],
       problem: { fr: "Une chaîne de 12 rôtisseries jette des poulets invendus chaque soir. Les commandes se faisaient au feeling.", en: "A 12-branch rotisserie chain throws away unsold chickens every night. Orders were based on gut feeling." },
       does: {
@@ -177,7 +177,7 @@ window.SITE = {
         time: { fr: "La commande du soir est préparée pour chaque zone, il ne reste qu'à l'envoyer.", en: "The evening order is prepared for each zone, ready to send." },
         life: { fr: "Moins de nourriture jetée, et un gérant qui décide sur des chiffres.", en: "Less food thrown away, and a manager who decides on numbers." }
       },
-      status: { fr: "Prototype accepté par le client. La vraie plateforme est en développement.", en: "Prototype accepted by the client. The real platform is in development." },
+      status: { fr: "Accepté par le client et en service.", en: "Accepted by the client and in use." },
       stack: ["Claude (tool use)", "JavaScript", "Prévision", "Backtest", "WhatsApp"],
       repro: {
         fr: ["Noter les ventes et invendus de chaque jour, par branche", "Prévoir : moyenne du même jour de semaine + une marge", "Faire un backtest sur l'historique avant d'y croire", "Générer le message fournisseur automatiquement", "Commencer par une seule branche pilote"],
@@ -188,9 +188,9 @@ window.SITE = {
     {
       id: "dev-sensei", name: "Dev Sensei", color: "#a78bfa", visual: "devsensei",
       eyebrow: { fr: "Système multi-agents · Ma méthode", en: "Multi-agent system · My method" },
-      tagline: { fr: "Ma propre entreprise d'IA : huit employés agents qui transforment une idée en produit qui marche.", en: "My own AI company: eight agent employees that turn an idea into a working product." },
+      tagline: { fr: "Ma propre entreprise d'IA : neuf employés agents qui transforment une idée en produit qui marche.", en: "My own AI company: nine agent employees that turn an idea into a working product." },
       specs: [
-        { v: "8", fr: "agents au siège", en: "agents at headquarters" },
+        { v: "9", fr: "agents au siège", en: "agents at headquarters" },
         { v: "3D", fr: "ville vivante de mes entreprises", en: "live city of my companies" },
         { v: "1", fr: "mémoire partagée par tous", en: "memory shared by all" }
       ],
@@ -226,7 +226,7 @@ window.SITE = {
       tagline: { fr: "Le labo qui fait aller Claude plus loin : chaque astuce testée, mesurée, puis gardée ou rejetée.", en: "The lab that makes Claude go further: every trick tested, measured, then kept or dropped." },
       specs: [
         { v: "20", fr: "optimisations en service", en: "optimisations live" },
-        { v: "96", fr: "skills et outils rangés par métier", en: "skills and tools, shelved by job" },
+        { v: "119", fr: "skills et outils rangés par métier", en: "skills and tools, shelved by job" },
         { v: "0 €", fr: "modèles de secours gratuits (Gemini)", en: "free fallback models (Gemini)" }
       ],
       problem: { fr: "Un abonnement Claude a une limite par semaine. Sans méthode, on la brûle en longues conversations et en outils à la mode qui n'apportent rien.", en: "A Claude plan has a weekly limit. Without a method you burn it on long chats and trendy tools that add nothing." },
